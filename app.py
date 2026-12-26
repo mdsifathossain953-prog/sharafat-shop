@@ -1,9 +1,10 @@
 import os, json, random, base64, urllib.request, threading
-from datetime import datetime
+from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
 app.secret_key = "sharafat_secret_key"
+app.permanent_session_lifetime = timedelta(days=365)
 ADMIN_PASS = "sharafat123"
 
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
@@ -164,12 +165,14 @@ def auth():
             ref_by = ""
         users[phone] = {"name": name, "phone": phone, "gmail": gmail, "password": password, "balance": 0, "spent": 0, "deposited": 0, "ref_code": my_code, "ref_by": ref_by, "ref_history": []}
         write_json("users.json", users)
+        session.permanent = True
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ অ্যাকাউন্ট তৈরি সফল হয়েছে!"))
     u = users.get(phone)
     if u and u["password"] == password:
         if u.get("banned"):
             return redirect(url_for("home", err="🚫 আপনার অ্যাকাউন্টটি ব্যান (Ban) করা হয়েছে!"))
+        session.permanent = True
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ লগইন সফল হয়েছে!"))
     return redirect(url_for("home", err="❌ ভুল মোবাইল নম্বর বা পাসওয়ার্ড!"))
@@ -227,6 +230,7 @@ def admin():
     err = None
     if request.method == "POST":
         if request.form.get("password") == ADMIN_PASS:
+            session.permanent = True
             session["is_admin"] = True
             return redirect(url_for("admin"))
         err = "Wrong Password!"
@@ -241,6 +245,7 @@ def admin_funds():
     err = None
     if request.method == "POST" and "password" in request.form:
         if request.form.get("password") == ADMIN_PASS:
+            session.permanent = True
             session["is_admin"] = True
             return redirect(url_for("admin_funds"))
         err = "Wrong Password!"
