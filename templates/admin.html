@@ -80,9 +80,27 @@
                 <form action="/admin/move_panel" method="POST" style="display:flex; align-items:center; gap:6px; margin:0;">
                     <input type="hidden" name="pw" value="{{ pw }}">
                     <input type="hidden" name="pid" value="{{ p.id }}">
-                    <input type="number" name="pos" value="{{ loop.index }}" min="1" max="{{ panels|length }}" style="width:58px; padding:5px; margin:0; text-align:center; font-weight:bold; border-color:#38bdf8;">
-                    <button type="submit" style="background:#16a34a; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:11px; font-weight:bold; cursor:pointer;">✔ Set</button>
+                    <input type="number" name="pos" value="{{ loop.index }}" min="1" max="{{ panels|length }}" style="width:58px; padding:5px; margin:0; text-align:center; font-weight:bold;" required>
+                    <button type="submit" style="background:#16a34a; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:11px; font-weight:bold;">✔ Set</button>
                 </form>
+            </div>
+            <form action="/admin/edit_panel" method="POST">
+                <input type="hidden" name="pw" value="{{ pw }}">
+                <input type="hidden" name="pid" value="{{ p.id }}">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <strong style="color:#facc15;">{{ p.title }} ({{ p.cat }})</strong>
+                    <select name="status" style="width:auto; padding:5px 8px; margin:0;"><option value="BUY" {% if p.status == 'BUY' %}selected{% endif %}>BUY NOW</option><option value="MAINT" {% if p.status == 'MAINT' %}selected{% endif %}>MAINTENANCE</option></select>
+                </div>
+                <textarea name="pkgs_text" rows="4" style="color:#4ade80; font-family:monospace;" required>{% for pk in p.pkgs %}{{ pk.n }}: {{ pk.p }}
+{% endfor %}</textarea>
+                <input type="text" name="img" value="{{ p.img }}" placeholder="ছবির লিংক">
+                <input type="text" name="dl_link" value="{{ p.dl_link | default('') }}" placeholder="📥 MediaFire APK ডাউনলোড লিংক..." style="border-color:#38bdf8;">
+                <input type="text" name="setup" value="{{ p.setup | default('') }}" placeholder="📝 সেটআপ নির্দেশনা...">
+                <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; margin-top:6px;">
+                    <button type="submit" name="action" value="save" class="sm-btn" style="background:#2563eb; padding:10px;">💾 Save Changes</button>
+                    <button type="submit" name="action" value="delete" class="sm-btn" style="background:#dc2626; padding:10px;">🗑️ Delete</button>
+                </div>
+            </form>
         </div>
         {% endfor %}
     </div>
@@ -93,57 +111,51 @@
             <form action="/admin/add_panel" method="POST">
                 <input type="hidden" name="pw" value="{{ pw }}">
                 <input type="text" name="title" placeholder="প্যানেলের নাম (যেমন: VIP PANEL)" required>
-                <select name="cat"><option value="ROOT">ROOT</option><option value="NON ROOT">NON ROOT</option>
-                    <option value="IOS">IOS / IPHONE</option><option value="GLORY">Glory</option>
-                    <option value="PC">PC</option></select>
-                <small style="color:#94a3b8; display:block; margin-top:6px;">সময়সীমা ও দাম লিখুন (প্রতি লাইনে একটি করে):</small>
-                <textarea name="pkgs_text" rows="4" style="width:100%; padding:8px; margin:6px 0; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#4ade80; font-size:12px; font-family:monospace;" required>1 Hour: 20
+                <select name="cat"><option value="ROOT">ROOT</option><option value="NON ROOT">NON ROOT</option><option value="IOS">IOS / IPHONE</option><option value="GLORY">Glory</option><option value="PC">PC</option></select>
+                <textarea name="pkgs_text" rows="4" style="color:#4ade80; font-family:monospace;" required>1 Hour: 20
 3 Hours: 40
 10 Hours: 80
 10 Days: 300</textarea>
                 <input type="text" name="img" placeholder="ছবির লিংক (ঐচ্ছিক)">
-<input type="text" name="dl_link" placeholder="📥 MediaFire APK ডাউনলোড লিংক (ঐচ্ছিক)" style="border-color:#38bdf8;"
+                <input type="text" name="dl_link" placeholder="📥 MediaFire APK ডাউনলোড লিংক (ঐচ্ছিক)" style="border-color:#38bdf8;">
                 <button type="submit" class="btn">পাবলিশ করুন</button>
             </form>
         </div>
     </div>
 
     <div id="sec-users" class="sec">
-  <div class="box"><input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="🔍 নাম বা মোবাইল নম্বর লিখে সার্চ করুন..." style="border-color:#38bdf8; margin:0;"></div>
-  {% for ph, u in users.items() %}
-  <div class="box user-card" data-search="{{ u.name | lower }} {{ ph }}">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="color:#38bdf8; font-size:15px;">👤 {{ u.name }}</strong>{% if u.banned %}<span class="badge CLOSED">🚫 BANNED</span>{% else %}<span class="badge SUCCESS">✔ ACTIVE</span>{% endif %}</div>
-    <div style="font-size:12px; color:#cbd5e1; line-height:1.6; margin-bottom:8px;">Phone: <b>{{ ph }}</b> | Gmail: <b>{{ u.gmail | default('N/A') }}</b><br>Balance: <b style="color:#4ade80; font-size:14px;">{{ u.balance }}৳</b> | Spent: <b>{{ u.spent | default(0) }}৳</b></div>
-    <form action="/admin/user_action" method="POST" style="display:flex; gap:6px; align-items:center;">
-      <input type="hidden" name="pw" value="{{ pw }}">
-      <input type="hidden" name="phone" value="{{ ph }}">
-      <input type="number" name="balance" value="{{ u.balance }}" style="margin:0; padding:8px; width:95px;" required>
-      <button type="submit" name="act" value="save_bal" class="sm-btn" style="background:#2563eb; padding:9px;">💾 Set Tk</button>
+        <div class="box"><input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="🔍 নাম বা মোবাইল নম্বর লিখে সার্চ করুন..." style="border-color:#38bdf8; margin:0;"></div>
+        {% for ph, u in users.items() %}
+        <div class="box user-card" data-search="{{ u.name | lower }} {{ ph }}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="color:#38bdf8; font-size:15px;">👤 {{ u.name }}</strong>{% if u.banned %}<span class="badge CLOSED">🚫 BANNED</span>{% else %}<span class="badge SUCCESS">✔ ACTIVE</span>{% endif %}</div>
+            <div style="font-size:12px; color:#cbd5e1; line-height:1.6; margin-bottom:8px;">Phone: <b>{{ ph }}</b> | Gmail: <b>{{ u.gmail | default('N/A') }}</b><br>Balance: <b style="color:#4ade80; font-size:14px;">{{ u.balance }}৳</b> | Spent: <b>{{ u.spent | default(0) }}৳</b></div>
+            <form action="/admin/user_action" method="POST" style="display:flex; gap:6px; align-items:center;">
+                <input type="hidden" name="pw" value="{{ pw }}">
+                <input type="hidden" name="phone" value="{{ ph }}">
+                <input type="number" name="balance" value="{{ u.balance }}" style="margin:0; padding:8px; width:95px;" required>
+                <button type="submit" name="act" value="save_bal" class="sm-btn" style="background:#2563eb; padding:9px;">💾 Set Tk</button>
 {% if u.banned %}<button type="submit" name="act" value="unban" class="sm-btn" style="background:#16a34a; padding:9px;">🔓 Unban</button>{% else %}<button type="submit" name="act" value="ban" class="sm-btn" style="background:#dc2626; padding:9px;">🚫 Ban</button>{% endif %}
-    </form>
-  </div>
-  {% else %}
-  <p style="text-align:center; color:#94a3b8;">এখনো কোনো রেজিস্টার্ড ইউজার নেই।</p>
-  {% endfor %}
-</div>
+            </form>
+        </div>
+        {% else %}
+        <p style="text-align:center; color:#94a3b8;">এখনো কোনো রেজিস্টার্ড ইউজার নেই।</p>
+        {% endfor %}
+    </div>
 
-<script>
-function filterUsers(){let q=document.getElementById("userSearch").value.toLowerCase();document.querySelectorAll(".user-card").forEach(c=>{c.style.display=c.getAttribute("data-search").includes(q)?"block":"none";});}
-
-        function filterUsers() {
-            let q = document.getElementById('userSearch').value.toLowerCase();
-            document.querySelectorAll('.user-card').forEach(c => {
-                c.style.display = c.getAttribute('data-search').includes(q) ? 'block' : 'none';
-            });
-        }
-
+    <script>
         function showTab(id, btn) {
             document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
             document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
             document.getElementById("sec-" + id).classList.add("active");
             btn.classList.add("active");
         }
+        function filterUsers() {
+            let q = document.getElementById("userSearch").value.toLowerCase();
+            document.querySelectorAll(".user-card").forEach(c => {
+                c.style.display = c.getAttribute("data-search").includes(q) ? "block" : "none";
+            });
+        }
     </script>
     {% endif %}
 </body>
-</html>
+<html>
