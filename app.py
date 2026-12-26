@@ -191,16 +191,31 @@ def admin_funds():
         return render_template("admin_funds.html", logged_in=False, error=err)
     return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], users=read_json("users.json", {}), pw=ADMIN_PASS)
 
+def norm_phone(p):
+    digits = "".join(c for c in str(p) if c.isdigit())
+    return digits[-11:] if len(digits) >= 11 else digits
+
 @app.route("/admin/deposit_action", methods=["POST"])
 def deposit_action():
-    if request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
+    if request.form.get("pw") != ADMIN_PASS and not session.get("is_admin"):
+        return redirect(url_for("admin"))
     did, act = request.form.get("did"), request.form.get("act")
     deps, users = read_json("deposits.json", []), read_json("users.json", {})
     for d in deps:
-        if d["id"] == did and d["status"] == "PENDING":
+        if str(d.get("id")) == str(did) and d.get("status") == "PENDING":
             if act == "APPROVE":
                 d["status"] = "APPROVED"
-                if d["phone"] in users: users[d["phone"]]["balance"] += int(d["amount"])
+                target_p = norm_phone(d.get("phone", ""))
+                matched_key = None
+                if d.get("phone") in users:
+                    matched_key = d.get("phone")
+                else:
+                    for k in users:
+                        if norm_phone(k) == target_p:
+                            matched_key = k
+                            break
+                if matched_key:
+                    users[matched_key]["balance"] = int(users[matched_key].get("balance", 0)) + int(d.get("amount", 0))
             else:
                 d["status"] = "REJECTED"
     write_json("deposits.json", deps)
