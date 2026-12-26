@@ -69,7 +69,7 @@
     "id": "br",
     "title": "BR MODS - ROOT",
     "cat": "ROOT",
-    "price": 34,
+    "price": 35,
     "disc": "",
     "status": "BUY",
     "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020680",
@@ -78,21 +78,22 @@
     "pkgs": [
       {
         "n": "1 Day",
-        "p": 34
+        "p": 35
       },
       {
         "n": "7 Days",
-        "p": 119
+        "p": 125
       },
       {
         "n": "15 Days",
-        "p": 213
+        "p": 230
       },
       {
         "n": "30 Days",
-        "p": 350
+        "p": 380
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "dolphin",
