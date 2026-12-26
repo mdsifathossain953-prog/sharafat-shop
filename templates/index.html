@@ -85,7 +85,7 @@
                 <img class="p-img" src="{{ p.img }}">
                 <div class="p-name-box">{{ p.title }}</div>
                 <div class="p-price-pill">{{ p.price }}৳</div>
-                <button class="btn-setup" onclick="alert('Setup: {{ p.setup }}')">📁 FILE & SETUP</button>
+                <button class="btn-setup" onclick="openSetupModal('{{ p.id }}')">📁 FILE & SETUP</button>
                 {% if p.status == 'BUY' %}
                 <button class="btn-status btn-buy" onclick="openDynamicPkg('{{ p.id }}')">🛒 BUY NOW</button>
                 {% else %}
@@ -287,7 +287,30 @@
         <div class="nav-item" onclick="switchTab('account', this)"><div class="nav-icon">👤</div><span>Account</span></div>
     </div>
 
-    <script>
+    <div id="setupModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#fff; width:100%; max-width:360px; border-radius:16px; padding:18px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+    <h3 id="smTitle" style="color:#0f172a; margin-bottom:8px;">PANEL SETUP</h3>
+    <p id="smText" style="font-size:13px; color:#475569; background:#f1f5f9; padding:10px; border-radius:8px; margin-bottom:14px; line-height:1.5;"></p>
+    <a id="smDlBtn" href="#" target="_blank" style="display:block; background:#2563eb; color:white; text-decoration:none; padding:12px; border-radius:10px; font-weight:bold; font-size:14px; margin-bottom:8px;">📥 Download APK (MediaFire)</a>
+    <button type="button" onclick="document.getElementById('setupModal').style.display='none'" style="width:100%; background:#e2e8f0; color:#334155; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">✖ Close</button>
+  </div>
+</div>
+<script>
+function openSetupModal(pid){
+  const d = allPanels.find(x => x.id === pid);
+  if(!d) return;
+  document.getElementById("smTitle").innerText = d.title + " - File & Setup";
+  document.getElementById("smText").innerText = d.setup || "অ্যাপ ইনস্টল করে আপনার Key বসান।";
+  const btn = document.getElementById("smDlBtn");
+  if(d.dl_link && d.dl_link.trim() !== ""){
+    btn.href = d.dl_link;
+    btn.style.display = "block";
+  } else {
+    btn.style.display = "none";
+  }
+  document.getElementById("setupModal").style.display = "flex";
+}
+
         let selectedPkg = "1 Day";
         const allPanels = {{ panels_json | safe }};
 

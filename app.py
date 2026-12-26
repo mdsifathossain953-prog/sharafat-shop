@@ -290,7 +290,8 @@ def add_panel():
     title = request.form.get("title", "").strip()
     pkgs = parse_pkgs(request.form.get("pkgs_text", ""), 50)
     img = request.form.get("img", "").strip() or "https://placehold.co" + title.replace(" ", "+")
-    panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": pkgs[0]["p"], "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে Key বসান।", "apk": True, "pkgs": pkgs})
+    dl_link = request.form.get("dl_link", "").strip()
+    panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": pkgs[0]["p"], "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে Key বসান।", "dl_link": dl_link, "apk": True, "pkgs": pkgs})
     write_json("panels.json", panels)
     return redirect(url_for("admin"))
 
@@ -312,6 +313,10 @@ def edit_panel():
                 ni = request.form.get("img", "").strip()
                 if ni:
                     p["img"] = ni
+                p["dl_link"] = request.form.get("dl_link", "").strip()
+                ns = request.form.get("setup", "").strip()
+                if ns:
+                    p["setup"] = ns
     write_json("panels.json", panels)
     return redirect(url_for("admin"))
 
