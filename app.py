@@ -104,6 +104,13 @@ def parse_pkgs(raw_text, fallback_price):
                 pass
     return pkgs if pkgs else [{"n": "1 Day", "p": fallback_price}]
 
+def gen_ref_code(users):
+    used = {u.get("ref_code") for u in users.values() if u.get("ref_code")}
+    while True:
+        c = str(random.randint(100000000, 999999999))
+        if c not in used:
+            return c
+
 def get_site_logo():
     cfg = read_json("site_cfg.json", {"logo": "https://placehold.co"})
     return cfg.get("logo", "https://placehold.co")
@@ -126,6 +133,9 @@ def home():
     users = read_json("users.json", {})
     phone = session.get("user_phone")
     user = users.get(phone) if phone else None
+    if user and not user.get("ref_code"):
+        user["ref_code"] = gen_ref_code(users)
+        write_json("users.json", users)
     if user and user.get("banned"):
         session.pop("user_phone", None)
         return redirect(url_for("home", err="🚫 আপনার অ্যাকাউন্টটি ব্যান (Ban) করা হয়েছে!"))
@@ -149,9 +159,10 @@ def auth():
         if phone in users:
             return redirect(url_for("home", err="এই নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা আছে!"))
         ref_by = session.get("ref_by", "")
-        if ref_by == phone:
+        my_code = gen_ref_code(users)
+        if ref_by == phone or ref_by == my_code:
             ref_by = ""
-        users[phone] = {"name": name, "phone": phone, "gmail": gmail, "password": password, "balance": 0, "spent": 0, "deposited": 0, "ref_by": ref_by, "ref_history": []}
+        users[phone] = {"name": name, "phone": phone, "gmail": gmail, "password": password, "balance": 0, "spent": 0, "deposited": 0, "ref_code": my_code, "ref_by": ref_by, "ref_history": []}
         write_json("users.json", users)
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ অ্যাকাউন্ট তৈরি সফল হয়েছে!"))
@@ -255,7 +266,7 @@ def deposit_action():
                     users[mk]["deposited"] = int(users[mk].get("deposited", 0)) + amt
                     ref_p = users[mk].get("ref_by", "")
                     if ref_p:
-                        rk = ref_p if ref_p in users else next((k for k in users if norm_phone(k) == norm_phone(ref_p)), None)
+                        rk = next((k for k, v in users.items() if v.get("ref_code") == ref_p), None) or (ref_p if ref_p in users else next((k for k in users if norm_phone(k) == norm_phone(ref_p)), None))
                         if rk and rk != mk:
                             bonus = max(1, int(round(amt * 0.05)))
                             users[rk]["balance"] = int(users[rk].get("balance", 0)) + bonus
