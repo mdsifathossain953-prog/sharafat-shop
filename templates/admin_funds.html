@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Fund Requests - Admin</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background: #0f172a; color: #f8fafc; padding: 12px; padding-bottom: 40px; }
+        .header { background: #d97706; padding: 14px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 12px; }
+        .box { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #334155; }
+        input { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 13px; }
+        .btn { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #16a34a; color: white; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 6px; }
+        .badge { padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: bold; }
+        .PENDING { background: #fef08a; color: #854d0e; }
+        .APPROVED { background: #bbf7d0; color: #166534; }
+        .REJECTED { background: #fecaca; color: #991b1b; }
+        .sm-btn { padding: 10px 4px; border: none; border-radius: 8px; font-weight: bold; font-size: 12px; color: white; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="header">💰 ADD FUND REQUESTS (DEPOSITS)</div>
+    {% if not logged_in %}
+    <div class="box" style="max-width:350px; margin:40px auto; text-align:center;">
+        <h3>অ্যাডমিন লগইন</h3>
+        {% if error %}<p style="color:#f87171; font-size:13px; margin-top:6px;">{{ error }}</p>{% endif %}
+        <form method="POST">
+            <input type="password" name="password" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" required>
+            <button type="submit" class="btn">লগইন করুন</button>
+        </form>
+    </div>
+    {% else %}
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:14px;">
+        <a href="/admin" style="background:#2563eb; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">⬅ Panel Orders পেজ</a>
+        <a href="/admin/funds" style="background:#16a34a; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">🔄 Refresh List</a>
+    </div>
+
+    {% for d in deposits %}
+    <div class="box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:#4ade80; font-size:16px;">+{{ d.amount }}৳ (Add Fund)</strong>
+            <span class="badge {{ d.status }}">{{ d.status }}</span>
+        </div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.7;">
+            Request ID: <b>#{{ d.id }}</b> | {{ d.time }}<br>
+            User Phone: <b style="color:#38bdf8;">{{ d.phone }}</b><br>
+            bKash TrxID: <b style="color:#facc15; font-size:14px;">{{ d.trxid }}</b>
+        </div>
+        {% if d.status == 'PENDING' %}
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
+            <form action="/admin/deposit_action" method="POST">
+                <input type="hidden" name="pw" value="{{ pw }}">
+                <input type="hidden" name="did" value="{{ d.id }}">
+                <input type="hidden" name="act" value="APPROVE">
+                <button class="sm-btn" style="background:#16a34a;">✔ APPROVE টাকা দিন</button>
+            </form>
+            <form action="/admin/deposit_action" method="POST">
+                <input type="hidden" name="pw" value="{{ pw }}">
+                <input type="hidden" name="did" value="{{ d.id }}">
+                <input type="hidden" name="act" value="REJECT">
+                <button class="sm-btn" style="background:#dc2626;">✖ REJECT</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="box" style="text-align:center; color:#94a3b8;">এখনো কোনো Add Fund রিকোয়েস্ট আসেনি।</div>
+    {% endfor %}
+    {% endif %}
+</body>
+</html>

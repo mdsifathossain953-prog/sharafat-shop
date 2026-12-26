@@ -162,9 +162,26 @@ def admin():
     err = None
     if request.method == "POST":
         if request.form.get("password") == ADMIN_PASS:
-            return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
-        err = "Wrong Password!"
+            session["is_admin"] = True
+        else:
+            err = "Wrong Password!"
+    if session.get("is_admin"):
+        deps = read_json("deposits.json", [])
+        pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
+        return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=deps[::-1], pending_deps=pending_deps, panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
     return render_template("admin.html", logged_in=False, error=err)
+
+@app.route("/admin/funds", methods=["GET", "POST"])
+def admin_funds():
+    err = None
+    if request.method == "POST" and "password" in request.form:
+        if request.form.get("password") == ADMIN_PASS:
+            session["is_admin"] = True
+        else:
+            err = "Wrong Password!"
+    if not session.get("is_admin"):
+        return render_template("admin_funds.html", logged_in=False, error=err)
+    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], users=read_json("users.json", {}), pw=ADMIN_PASS)
 
 @app.route("/admin/deposit_action", methods=["POST"])
 def deposit_action():
@@ -180,7 +197,7 @@ def deposit_action():
                 d["status"] = "REJECTED"
     write_json("deposits.json", deps)
     write_json("users.json", users)
-    return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=deps[::-1], panels=get_panels(), users=users, pw=ADMIN_PASS)
+    return redirect(url_for("admin_funds"))
 
 @app.route("/admin/order_status", methods=["POST"])
 def order_status():
