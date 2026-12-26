@@ -47,7 +47,13 @@ def read_json(fn, default):
             pass
     return default
 
+_GH_LOCK = threading.Lock()
+
 def _bg_push(fn, raw):
+    with _GH_LOCK:
+        _do_push(fn, raw)
+
+def _do_push(fn, raw):
     if not GH_TOKEN: return
     url = gh_url(fn)
     sha = None

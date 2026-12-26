@@ -50,7 +50,7 @@
         <button class="tab-btn" onclick="showTab('add', this)">➕ Add Panel</button>
     </div>
 
-    <div id="sec-orders" class="sec">
+    <div id="sec-orders" class="sec active">
         {% for o in orders %}
         <div class="box">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong style="color:#38bdf8;">{{ o.product }}</strong><span class="badge {{ o.status }}">{{ o.status }}</span></div>
