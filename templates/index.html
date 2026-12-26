@@ -69,12 +69,13 @@
             <div><h3>কিভাবে প্যানেল কিনবেন<br>& সেটআপ ভিডিও</h3></div>
             <button style="background:#dc2626; color:white; padding:8px 14px; border-radius:10px; font-weight:bold; border:none;" onclick="alert('আগে Account খুলে Add Fund করুন, তারপর ব্যালেন্স দিয়ে কিনুন!')">▶ নিয়ম</button>
         </div>
-        <div class="filter-bar">
+        <div class="filter-bar" style="flex-wrap: wrap;">
             <button class="filter-btn active" onclick="filterCards('ALL', this)">All</button>
             <button class="filter-btn" onclick="filterCards('NON ROOT', this)">NON ROOT</button>
             <button class="filter-btn" onclick="filterCards('ROOT', this)">ROOT</button>
-            <button class="filter-btn" onclick="filterCards('IOS', this)">IOS / IPHONE</button>
-            <button class="filter-btn" onclick="filterCards('COUPON', this)">More ⌄</button>
+            <button class="filter-btn extra-cat" style="display:none;" onclick="filterCards('IOS', this)">IOS / IPHONE</button>
+            <button class="filter-btn extra-cat" style="display:none;" onclick="filterCards('GLORY', this)">Glory</button>
+            <button class="filter-btn" id="moreCatBtn" onclick="toggleMoreCats()" style="background:#f1f5f9; color:#0f7a1c; border-color:#86efac;">More ⌄</button>
         </div>
         <div class="product-grid">
             {% for p in panels %}
@@ -297,6 +298,16 @@
                 el.classList.add('active');
             }
             window.scrollTo(0, 0);
+        }
+
+        
+        let catsExpanded = false;
+        function toggleMoreCats() {
+            catsExpanded = !catsExpanded;
+            document.querySelectorAll('.extra-cat').forEach(el => {
+                el.style.display = catsExpanded ? 'inline-block' : 'none';
+            });
+            document.getElementById('moreCatBtn').innerText = catsExpanded ? 'Less ⌃' : 'More ⌄';
         }
 
         function filterCards(cat, btn) {
