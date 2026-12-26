@@ -17,15 +17,46 @@ DEFAULT_PANELS = [
     {"id": "glory", "title": "FF GLORY PRO", "cat": "COUPON", "price": 140, "disc": "", "status": "BUY", "img": "https://placehold.co", "setup": "কেনার পর কুপন কোড রিডিম করুন।", "apk": False, "pkgs": [{"n": "1 REDEEM CODE", "p": 140}, {"n": "2 REDEEM CODE", "p": 280}, {"n": "3 REDEEM CODE", "p": 420}]}
 ]
 
+import os, json, base64, urllib.request
+
+GH_TOKEN = os.environ.get("GH_TOKEN", "")
+GH_REPO = "mdsifathossain953-prog/sharafat-shop"
+
 def read_json(fn, default):
+    if GH_TOKEN:
+        url = "https://api." + "https://github.com" + GH_REPO + "/contents/data/" + fn
+        req = urllib.request.Request(url, headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
+        try:
+            with urllib.request.urlopen(req, timeout=8) as res:
+                info = json.loads(res.read().decode("utf-8"))
+                content = base64.b64decode(info["content"]).decode("utf-8")
+                with open(fn, "w", encoding="utf-8") as f: f.write(content)
+                return json.loads(content)
+        except Exception:
+            pass
     if os.path.exists(fn):
-        with open(fn, "r", encoding="utf-8") as f:
-            return json.load(f)
+        with open(fn, "r", encoding="utf-8") as f: return json.load(f)
     return default
 
 def write_json(fn, data):
-    with open(fn, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    raw = json.dumps(data, ensure_ascii=False, indent=2)
+    with open(fn, "w", encoding="utf-8") as f: f.write(raw)
+    if GH_TOKEN:
+        url = "https://api." + "https://github.com" + GH_REPO + "/contents/data/" + fn
+        sha = None
+        try:
+            req = urllib.request.Request(url, headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
+            with urllib.request.urlopen(req, timeout=8) as res:
+                sha = json.loads(res.read().decode("utf-8")).get("sha")
+        except Exception:
+            pass
+        payload = {"message": "sync " + fn, "content": base64.b64encode(raw.encode("utf-8")).decode("utf-8")}
+        if sha: payload["sha"] = sha
+        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="PUT", headers={"Authorization": "token " + GH_TOKEN, "Content-Type": "application/json"})
+        try:
+            urllib.request.urlopen(req, timeout=8)
+        except Exception:
+            pass
 
 def get_panels():
     p = read_json("panels.json", None)
