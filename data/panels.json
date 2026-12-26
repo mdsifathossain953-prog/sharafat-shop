@@ -359,5 +359,34 @@
         "p": 350
       }
     ]
+  },
+  {
+    "id": "p319",
+    "title": "DELTA MODS",
+    "cat": "ROOT",
+    "price": 50,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020710",
+    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Day",
+        "p": 50
+      },
+      {
+        "n": "7 Day",
+        "p": 200
+      },
+      {
+        "n": "15 Day",
+        "p": 360
+      },
+      {
+        "n": "30 Day",
+        "p": 500
+      }
+    ]
   }
 ]
