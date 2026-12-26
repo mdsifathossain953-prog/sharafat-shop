@@ -223,7 +223,7 @@ def admin():
         deps = read_json("deposits.json", [])
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
         return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], pending_deps=pending_deps, panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
-    return render_template("admin.html", logged_in=False, error=err)
+    return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])
 def admin_funds():
@@ -234,8 +234,8 @@ def admin_funds():
             return redirect(url_for("admin_funds"))
         err = "Wrong Password!"
     if not session.get("is_admin"):
-        return render_template("admin_funds.html", logged_in=False, error=err)
-    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], pw=ADMIN_PASS)
+        return render_template("admin_funds.html", logged_in=False, site_logo=get_site_logo(), error=err)
+    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], site_logo=get_site_logo(), pw=ADMIN_PASS)
 
 @app.route("/admin/deposit_action", methods=["POST"])
 def deposit_action():
