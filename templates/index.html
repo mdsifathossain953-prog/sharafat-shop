@@ -254,7 +254,7 @@
                 <h4 style="font-size:13px; margin-bottom:6px; color:#dc2626;">পাসওয়ার্ড রিসেট করুন</h4>
                 <form action="/forgot" method="POST">
                     <input type="tel" name="phone" placeholder="রেজিস্টার করা মোবাইল নম্বর" required>
-                    <input type="text" name="name" placeholder="অ্যাকাউন্টের নাম (Sign Up এ যা দিয়েছিলেন)" required>
+                    <input type="email" name="gmail" placeholder="রেজিস্টার করা Gmail (যেমন: example@gmail.com)" required>
                     <input type="password" name="new_password" placeholder="নতুন পাসওয়ার্ড দিন" required>
                     <button type="submit" class="big-btn" style="background:#d97706;">Reset Password</button>
                 </form>
@@ -266,6 +266,7 @@
                 <input type="hidden" name="action" value="register">
                 <input type="text" name="name" placeholder="আপনার পুরো নাম" required>
                 <input type="tel" name="phone" placeholder="মোবাইল নম্বর" required>
+                <input type="email" name="gmail" placeholder="আপনার Gmail (পাসওয়ার্ড রিসেটের জন্য)" required>
                 <input type="password" name="password" placeholder="নতুন পাসওয়ার্ড দিন" required>
                 <button type="submit" class="big-btn" style="background:#2563eb;">Create Account</button>
             </form>

@@ -24,7 +24,8 @@ GH_REPO = "mdsifathossain953-prog/sharafat-shop"
 
 def gh_url(fn):
     s = chr(47)
-    return "https:" + s + s + "https://github.com" + s + "repos" + s + GH_REPO + s + "contents" + s + "data" + s + fn
+    host = "api" + chr(46) + "github" + chr(46) + "com"
+    return "https:" + s + s + host + s + "repos" + s + GH_REPO + s + "contents" + s + "data" + s + fn
 
 def read_json(fn, default):
     if GH_TOKEN:
@@ -86,11 +87,12 @@ def auth():
     phone = request.form.get("phone", "").strip()
     password = request.form.get("password", "").strip()
     name = request.form.get("name", "User").strip()
+    gmail = request.form.get("gmail", "").strip().lower()
     users = read_json("users.json", {})
     if action == "register":
         if phone in users:
             return redirect(url_for("home", err="এই নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা আছে! লগইন করুন।"))
-        users[phone] = {"name": name, "phone": phone, "password": password, "balance": 0, "spent": 0}
+        users[phone] = {"name": name, "phone": phone, "gmail": gmail, "password": password, "balance": 0, "spent": 0}
         write_json("users.json", users)
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ অ্যাকাউন্ট তৈরি সফল হয়েছে! এখন Add Fund করুন।"))
@@ -103,15 +105,15 @@ def auth():
 @app.route("/forgot", methods=["POST"])
 def forgot():
     phone = request.form.get("phone", "").strip()
-    name = request.form.get("name", "").strip().lower()
+    gmail = request.form.get("gmail", "").strip().lower()
     new_pass = request.form.get("new_password", "").strip()
     users = read_json("users.json", {})
     u = users.get(phone)
-    if u and u.get("name", "").strip().lower() == name:
+    if u and u.get("gmail", "").strip().lower() == gmail:
         u["password"] = new_pass
         write_json("users.json", users)
         return redirect(url_for("home", msg="✅ পাসওয়ার্ড পরিবর্তন সফল হয়েছে! এখন নতুন পাসওয়ার্ড দিয়ে Login করুন।"))
-    return redirect(url_for("home", err="❌ মোবাইল নম্বর অথবা অ্যাকাউন্টের নাম মেলেনি!"))
+    return redirect(url_for("home", err="❌ মোবাইল নম্বর অথবা রেজিস্টার করা Gmail মেলেনি!"))
 
 @app.route("/logout")
 def logout():
