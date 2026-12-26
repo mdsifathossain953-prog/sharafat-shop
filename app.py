@@ -215,7 +215,9 @@ def deposit_action():
                             matched_key = k
                             break
                 if matched_key:
-                    users[matched_key]["balance"] = int(users[matched_key].get("balance", 0)) + int(d.get("amount", 0))
+                    amt_val = int(d.get("amount", 0))
+                    users[matched_key]["balance"] = int(users[matched_key].get("balance", 0)) + amt_val
+                    users[matched_key]["deposited"] = int(users[matched_key].get("deposited", 0)) + amt_val
             else:
                 d["status"] = "REJECTED"
     write_json("deposits.json", deps)

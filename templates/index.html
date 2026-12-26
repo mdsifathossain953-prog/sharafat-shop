@@ -196,7 +196,7 @@
             </div>
         </div>
 
-        {% set sp = user.spent | default(0) %}
+        {% set sp = [user.spent | default(0), user.deposited | default(0), user.balance | default(0)] | max %}
         {% set pct = (sp / 200 * 100) if sp < 200 else 100 %}
         <div style="background:linear-gradient(145deg,#334155,#1e293b); color:white; border-radius:16px; padding:16px; margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
