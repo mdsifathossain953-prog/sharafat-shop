@@ -24,7 +24,7 @@
     "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706",
+    "img": "https://placehold.co",
     "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
@@ -44,8 +44,7 @@
         "n": "30 Days",
         "p": 350
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "dolphin",
@@ -54,7 +53,7 @@
     "price": 500,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020683",
     "setup": "Root পারমিশন আবশ্যক।",
     "apk": true,
     "pkgs": [
@@ -70,7 +69,8 @@
         "n": "30 Days",
         "p": 1400
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "titan",
@@ -214,9 +214,9 @@
     "price": 50,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
+    "img": "https://placehold.coBR+MOD+PC",
     "setup": "অ্যাপ ইনস্টল করে Key বসান।",
-    "dl_link": "",
+    "dl_link": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
     "apk": true,
     "pkgs": [
       {
