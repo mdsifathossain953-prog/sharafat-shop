@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharafat Demo Shop - Panel Sell</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #f4f6f8; padding-bottom: 80px; color: #1e293b; }
+
+        .top-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 12px; background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100;
+        }
+        .circle-btn {
+            width: 36px; height: 36px; border-radius: 50%; background: #0f7a1c;
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 16px; border: none; cursor: pointer;
+        }
+        .title-pill {
+            background: #0f7a1c; color: white; padding: 7px 16px;
+            border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer;
+        }
+        .currency-pill {
+            display: flex; align-items: center; gap: 5px; border: 1px solid #cbd5e1;
+            padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; background: #fff;
+        }
+        .flag-dot { width: 13px; height: 13px; background: #006a4e; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+        .flag-dot::after { content: ''; width: 5px; height: 5px; background: #f42a41; border-radius: 50%; }
+
+        .page-section { display: none; padding: 10px 12px; }
+        .page-section.active { display: block; }
+
+        /* হিরো ব্যানার */
+        .hero-banner {
+            border-radius: 14px; padding: 16px; margin-bottom: 10px;
+            background: linear-gradient(135deg, #14532d, #16a34a);
+            color: white; display: flex; align-items: center; justify-content: space-between;
+        }
+        .hero-banner h3 { font-size: 16px; line-height: 1.3; }
+        .yt-badge { background: #dc2626; color: white; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 14px; }
+
+        /* স্টোরি ও ফিল্টার */
+        .story-bar { display: flex; gap: 12px; overflow-x: auto; padding: 10px 4px; scrollbar-width: none; }
+        .story-item { text-align: center; min-width: 68px; cursor: pointer; }
+        .story-ring { width: 60px; height: 60px; border-radius: 50%; padding: 3px; background: linear-gradient(45deg, #22c55e, #a855f7); margin: 0 auto 4px; }
+        .story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #000; }
+        .story-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; }
+
+        .filter-bar { display: flex; gap: 8px; padding: 8px 0; overflow-x: auto; }
+        .filter-btn {
+            padding: 6px 15px; border-radius: 20px; border: 1px solid #cbd5e1;
+            background: #ffffff; color: #1e293b; font-size: 12px; font-weight: bold; cursor: pointer;
+        }
+        .filter-btn.active { background: #0f7a1c; color: #ffffff; border-color: #0f7a1c; }
+
+        /* ৩-কলাম প্রোডাক্ট কার্ড (ছবিসহ) */
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+        .p-card { background: #fff5f5; border: 1.5px solid #fca5a5; border-radius: 12px; padding: 6px; text-align: center; }
+        .p-card.available { background: #f0fdf4; border-color: #86efac; }
+        .p-img { width: 100%; height: 88px; border-radius: 8px; object-fit: cover; background: #0f172a; margin-bottom: 5px; }
+        .p-name-box {
+            border: 1px solid #fed7aa; background: #fff7ed; border-radius: 6px; padding: 4px 2px;
+            font-size: 10px; font-weight: 800; color: #7c2d12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px;
+        }
+        .p-card.available .p-name-box { background: #dcfce7; border-color: #bbf7d0; color: #166534; }
+        .p-price-pill {
+            display: inline-block; border: 1px solid #fed7aa; background: #fff; color: #ea580c;
+            padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; margin-bottom: 5px;
+        }
+        .p-card.available .p-price-pill { color: #16a34a; border-color: #bbf7d0; }
+        .btn-setup { width: 100%; background: #4f46e5; color: white; border: none; border-radius: 6px; padding: 5px 2px; font-size: 9px; font-weight: bold; margin-bottom: 4px; cursor: pointer; }
+        .btn-status { width: 100%; border: none; border-radius: 6px; padding: 5px 2px; font-size: 9px; font-weight: bold; color: white; cursor: pointer; }
+        .btn-maint { background: #dc2626; }
+        .btn-buy { background: #16a34a; }
+
+        /* Top Buyers সেকশন */
+        .leaderboard-box { background: #fff; border-radius: 14px; padding: 12px; margin-top: 16px; border: 1px solid #e2e8f0; }
+        .lb-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+        .lb-tab { font-size: 10px; font-weight: bold; padding: 5px 10px; border-radius: 15px; background: #f1f5f9; border: none; }
+        .lb-tab.active { background: #16a34a; color: white; }
+        .buyer-row { display: flex; justify-content: space-between; align-items: center; background: #f0fdf4; padding: 10px; border-radius: 10px; margin-bottom: 8px; border: 1px solid #bbf7d0; }
+
+        /* Add Fund, Reset, My Key, Account কার্ড ডিজাইন */
+        .card-box { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
+        .amt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+        .amt-btn { border: 1.5px solid #cbd5e1; background: #fff; padding: 10px 4px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; position: relative; }
+        .bonus-tag { position: absolute; top: -7px; right: 4px; background: #dc2626; color: white; font-size: 9px; padding: 1px 5px; border-radius: 8px; }
+        
+        .reset-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
+        .reset-icon { width: 38px; height: 38px; border-radius: 10px; background: #16a34a; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        .profile-banner { background: linear-gradient(135deg, #0f7a1c, #16a34a); color: white; padding: 18px; border-radius: 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+        .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+        .level-row { display: flex; justify-content: space-between; padding: 8px 10px; background: #f8fafc; border-radius: 8px; margin-top: 6px; font-size: 12px; font-weight: bold; }
+
+        /* প্যাকেজ সিলেকশন ও মোডাল */
+        .pkg-option { display: flex; justify-content: space-between; padding: 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; margin-top: 8px; font-weight: bold; cursor: pointer; }
+        .pkg-option.selected { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+        .big-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 200; }
+        .modal-content { background: white; padding: 18px; border-radius: 16px; width: 90%; max-width: 380px; }
+        .bkash-card { border: 2px solid #e2136e; border-radius: 12px; padding: 12px; text-align: center; background: #fdf2f8; margin: 10px 0; }
+        input { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
+
+        /* নিচের ফিক্সড বার */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: #ffffff;
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 6px 0; border-top: 1px solid #e2e8f0; z-index: 100;
+        }
+.nav-item { display: flex; flex-direction: column; align-items: center; color: #475569; font-size: 10px; font-weight: 600; cursor: pointer; }
+        .nav-item.active .nav-icon { background: #16a34a; color: white; padding: 5px 14px; border-radius: 12px; }
+        .nav-item.active { color: #16a34a; font-weight: bold; }
+        .alert-success { background: #dcfce7; color: #166534; padding: 12px; text-align: center; font-size: 13px; font-weight: bold; }
+    
+        .support-fab {
+            position: fixed; right: 15px; bottom: 75px; width: 48px; height: 48px;
+            border-radius: 50%; background: #4f46e5; color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; box-shadow: 0 4px 12px rgba(79,70,229,0.45);
+            text-decoration: none; z-index: 999; border: 2px solid #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-header">
+        <button class="circle-btn" onclick="switchTab('home', document.querySelectorAll('.nav-item')[0])">🏠</button>
+        <div class="title-pill" onclick="switchTab('home', document.querySelectorAll('.nav-item')[0])">SHARAFAT SHOP</div>
+        <div class="currency-pill"><span class="flag-dot"></span> BDT ⌄</div>
+        <button class="circle-btn" onclick="alert('কোনো নতুন নোটিফিকেশন নেই!')">🔔</button>
+        <button class="circle-btn" onclick="alert('মেনু ওপেন হয়েছে')">☰</button>
+    </div>
+
+    {% if success %}
+    <div class="alert-success">
+        ✅ ধন্যবাদ! অর্ডার ও TrxID জমা হয়েছে। My Key ট্যাবে স্ট্যাটাস দেখুন।
+    </div>
+    {% endif %}
+
+    <div id="tab-home" class="page-section active">
+        <div class="hero-banner">
+            <div><h3>কিভাবে প্যানেল কিনবেন<br>& সেটআপ ভিডিও</h3></div>
+            <button class="yt-badge" onclick="alert('ভিডিও গাইডের জন্য সাপোর্টে মেসেজ দিন')">▶ দেখুন</button>
+        </div>
+
+        <div class="story-bar">
+            <div class="story-item" onclick="filterCards('ALL')"><div class="story-ring"><img src="https://placeholder.com"></div><div class="story-name">DRIP WIRE</div></div>
+            <div class="story-item" onclick="filterCards('ROOT')"><div class="story-ring"><img src="https://placeholder.com"></div><div class="story-name">REZZX MODZ</div></div>
+            <div class="story-item" onclick="filterCards('ROOT')"><div class="story-ring"><img src="https://placeholder.com"></div><div class="story-name">ZYTRON PRO</div></div>
+            <div class="story-item" onclick="filterCards('ROOT')"><div class="story-ring"><img src="https://placeholder.com"></div><div class="story-name">ANGRY MOOD</div></div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterCards('ALL', this)">All</button>
+            <button class="filter-btn" onclick="filterCards('NON ROOT', this)">NON ROOT</button>
+            <button class="filter-btn" onclick="filterCards('ROOT', this)">ROOT</button>
+            <button class="filter-btn" onclick="filterCards('COUPON', this)">More ⌄</button>
+        </div>
+
+        <div class="product-grid">
+            <div class="p-card" data-cat="NON ROOT">
+                <img class="p-img" src="https://placeholder.com">
+                <div class="p-name-box">DRIP APK MOD</div>
+                <div class="p-price-pill">10৳</div>
+                <button class="btn-setup" onclick="alert('Setup: APK ইনস্টল করে Key দিন')">📁 FILE & SETUP</button>
+                <button class="btn-status btn-maint" onclick="openMaint('Drip Apk Mod')">🛠️ MAINTENANCE</button>
+            </div>
+            <div class="p-card" data-cat="ROOT">
+                <img class="p-img" src="https://placeholder.com">
+                <div class="p-name-box">DRIP CLIENT</div>
+                <div class="p-price-pill">26৳</div>
+                <button class="btn-setup" onclick="alert('Setup: Magisk Root অন করুন')">📁 FILE & SETUP</button>
+                <button class="btn-status btn-maint" onclick="openMaint('Drip Client Root')">🛠️ MAINTENANCE</button>
+            </div>
+            <div class="p-card" data-cat="ROOT">
+                <img class="p-img" src="https://placeholder.com">
+                <div class="p-name-box">WIRE EXTERNAL</div>
+                <div class="p-price-pill">17৳</div>
+                <button class="btn-setup" onclick="alert('Setup: External ফাইল ওপেন করুন')">📁 FILE & SETUP</button>
+                <button class="btn-status btn-maint" onclick="openMaint('Drip Wire External')">🛠️ MAINTENANCE</button>
+            </div>
+            <div class="p-card available" data-cat="COUPON">
+                <img class="p-img" src="https://placeholder.com">
+                <div class="p-name-box">FF GLORY PRO</div>
+                <div class="p-price-pill">140৳</div>
+                <button class="btn-setup" onclick="alert('Setup: কুপন কোড রিডিম করুন')">📁 FILE & SETUP</button>
+                <button class="btn-status btn-buy" onclick="openPackage('FF GLORY PRO', 'coupon')">🛒 BUY NOW</button>
+            </div>
+            <div class="p-card available" data-cat="ROOT">
+                <img class="p-img" src="https://placeholder.com">
+                <div class="p-name-box">ANGRY MOOD</div>
+                <div class="p-price-pill">70৳</div>
+                <button class="btn-setup" onclick="alert('Setup: Root পারমিশন দিন')">📁 FILE & SETUP</button>
+                <button class="btn-status btn-buy" onclick="openPackage('ANGRY MOOD', 'days')">🛒 BUY NOW</button>
+            </div>
+            <div class="p-card available" data-cat="ROOT">
+                <img class="p-img" src="https://placeholder.com">
+                <div class="p-name-box">ZYTRON PRO</div>
+                <div class="p-price-pill">70৳</div>
+                <button class="btn-setup" onclick="alert('Setup: Zytron অ্যাপ ইনস্টল করুন')">📁 FILE & SETUP</button>
+                <button class="btn-status btn-buy" onclick="openPackage('ZYTRON PRO', 'days')">🛒 BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="leaderboard-box">
+            <div class="lb-tabs">
+                <button class="lb-tab active">🏆 TOP BUYERS</button>
+                <button class="lb-tab">🕒 RECENT ORDERS</button>
+                <button class="lb-tab">💬 FEEDBACKS</button>
+            </div>
+            <div class="buyer-row"><div>🥇 <b>HASAN PAI</b><br><small style="color:#16a34a;">Top Member</small></div><strong style="color:#16a34a;">4980৳</strong></div>
+            <div class="buyer-row"><div>🥈 <b>Nayeem</b><br><small style="color:#16a34a;">Top Member</small></div><strong style="color:#16a34a;">4287৳</strong></div>
+            <div class="buyer-row"><div>🥉 <b>HMO NM</b><br><small style="color:#16a34a;">Top Member</small></div><strong style="color:#16a34a;">3917৳</strong></div>
+        </div>
+    </div>
+
+    <div id="tab-package" class="page-section">
+        <div class="card-box">
+            <h3 id="pkgProdName">ANGRY MOOD</h3>
+            <small style="color:#64748b;">Game / Voucher</small>
+        </div>
+        <div class="card-box">
+            <strong>1. Select Recharge Package</strong>
+            <div id="pkgOptions"></div>
+        </div>
+        <div class="card-box">
+            <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                <span>Total Payable</span>
+                <span style="color:#16a34a;"><span id="pkgTotal">70</span>৳</span>
+            </div>
+            <button class="big-btn" onclick="openCheckout(document.getElementById('pkgProdName').innerText + ' (' + selectedPkg + ')', document.getElementById('pkgTotal').innerText)">BUY NOW</button>
+        </div>
+    </div>
+
+    <div id="tab-fund" class="page-section">
+        <div class="card-box" style="background:#f0fdf4; border-color:#86efac;">
+            <strong style="color:#166534;">⚡ Instant Wallet Top-Up</strong>
+        </div>
+        <div class="card-box">
+            <label style="font-size:12px; font-weight:bold;">Enter Deposit Amount (৳5 - ৳50,000)</label>
+            <input type="number" id="depositAmt" value="100" min="5">
+            <div class="amt-grid">
+                <button class="amt-btn" onclick="setAmt(100)">+৳100</button>
+                <button class="amt-btn" onclick="setAmt(200)">+৳200</button>
+                <button class="amt-btn" onclick="setAmt(500)"><span class="bonus-tag">+10%</span>+৳500</button>
+                <button class="amt-btn" onclick="setAmt(1000)"><span class="bonus-tag">+15%</span>+৳1,000</button>
+                <button class="amt-btn" onclick="setAmt(2000)"><span class="bonus-tag">+20%</span>+৳2,000</button>
+                <button class="amt-btn" onclick="setAmt(5000)"><span class="bonus-tag">+30%</span>+৳5,000</button>
+            </div>
+            <button class="big-btn" onclick="openCheckout('Wallet Add Money', document.getElementById('depositAmt').value)">Add Money ➔</button>
+        </div>
+    </div>
+
+    <div id="tab-reset" class="page-section">
+        <div class="card-box">
+            <h3 style="margin-bottom:4px;">🔄 Key Reset Zone</h3>
+            <small style="color:#64748b;">1. CHOOSE YOUR GAME</small>
+            <div style="margin-top:10px;">
+                <div class="reset-item" onclick="alert('BRMODS Key Reset রিকোয়েস্ট পাঠানো হয়েছে!')"><div class="reset-icon">B</div><div><b>BRMODS</b><br><small>Key reset</small></div></div>
+                <div class="reset-item" onclick="alert('HG CHEATS Key Reset রিকোয়েস্ট পাঠানো হয়েছে!')"><div class="reset-icon">H</div><div><b>HG CHEATS</b><br><small>Key reset</small></div></div>
+                <div class="reset-item" onclick="alert('DRIPCLIENT Key Reset রিকোয়েস্ট পাঠানো হয়েছে!')"><div class="reset-icon">D</div><div><b>DRIPCLIENT</b><br><small>Key reset</small></div></div>
+                <div class="reset-item" onclick="alert('REZZX MOD Key Reset রিকোয়েস্ট পাঠানো হয়েছে!')"><div class="reset-icon">R</div><div><b>REZZX MOD</b><br><small>Key reset</small></div></div>
+            </div>
+        </div>
+    </div>
+<div id="tab-key" class="page-section">
+        <div class="card-box">
+            <h3 style="margin-bottom:10px;">🎛️ My Key & Recent Orders</h3>
+            {% if orders %}
+                {% for o in orders %}
+                <div style="border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:8px; background:#f8fafc;">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:13px;">
+                        <span>{{ o.product }}</span>
+                        <span style="background:#fef3c7; color:#b45309; padding:2px 8px; border-radius:8px; font-size:10px;">{{ o.status }}</span>
+                    </div>
+                    <div style="font-size:11px; color:#475569; margin-top:4px;">Serial NO: <b>#{{ o.serial }}</b></div>
+                    <div style="font-size:11px; color:#475569;">Date: {{ o.time }}</div>
+                    <div style="font-size:12px; color:#16a34a; font-weight:bold; margin-top:4px;">Price: {{ o.price }}৳ | TrxID: {{ o.trxid }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="font-size:13px; color:#64748b; text-align:center; padding:15px 0;">এখনো কোনো অর্ডার করা হয়নি।</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div id="tab-account" class="page-section">
+        <div class="profile-banner">
+            <div style="width:52px; height:52px; border-radius:50%; background:white; color:#16a34a; display:flex; align-items:center; justify-content:center; font-size:24px;">👤</div>
+            <div>
+                <h3 style="font-size:16px;">Hello, SHARAFAT USER</h3>
+                <span style="font-size:11px; opacity:0.9;">Member since Dec 2026</span>
+            </div>
+        </div>
+
+        <div class="card-box" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <small style="color:#64748b; font-weight:bold;">AVAILABLE BALANCE</small>
+                <h2 style="color:#16a34a;">0৳ BDT</h2>
+            </div>
+            <button class="circle-btn" onclick="location.reload()">🔄</button>
+        </div>
+
+        <div class="stat-grid">
+            <div class="card-box" style="text-align:center; margin:0;">
+                <h2 style="color:#0f7a1c;">{{ orders|length }}</h2>
+                <small style="color:#64748b; font-weight:bold;">TOTAL ORDERS</small>
+            </div>
+            <div class="card-box" style="text-align:center; margin:0;">
+                <h2 style="color:#0f7a1c;">0৳</h2>
+                <small style="color:#64748b; font-weight:bold;">TOTAL SPENT</small>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>🌱 YOUR LEVEL: Starter</strong>
+                <span style="background:#dcfce7; color:#166534; font-size:10px; padding:2px 8px; border-radius:8px; font-weight:bold;">UNLOCKED</span>
+            </div>
+            <div class="level-row"><span>Reseller Level 1</span><span>200৳+ spent</span></div>
+            <div class="level-row"><span>Reseller Level 2</span><span>500৳+ spent</span></div>
+            <div class="level-row"><span>Reseller Level 3</span><span>2000৳+ spent</span></div>
+        </div>
+
+        <div class="card-box">
+            <strong>🎁 Referral Program (5% Bonus)</strong>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+                <input type="text" value="http://localhost/?ref=sharafat" readonly style="margin:0; font-size:11px;">
+                <button onclick="navigator.clipboard.writeText('http://localhost/?ref=sharafat'); alert('রেফারেল লিংক কপি হয়েছে!');" style="background:#16a34a; color:white; border:none; padding:0 12px; border-radius:8px; font-weight:bold; cursor:pointer;">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="maintModal" class="modal">
+        <div class="modal-content">
+            <h3 id="maintName" style="color:#dc2626; margin-bottom:8px;">🛠️ MAINTENANCE NOTICE</h3>
+            <p style="font-size:13px; color:#475569; margin-bottom:14px;">এই প্যানেলটি বর্তমানে অফলাইনে রয়েছে। সাময়িকভাবে এটি বন্ধ রাখা হয়েছে।</p>
+            <button class="big-btn" style="background:#1e293b;" onclick="document.getElementById('maintModal').style.display='none'">✔ UNDERSTOOD</button>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>পেমেন্ট সম্পন্ন করুন</strong>
+                <span style="font-size:22px; cursor:pointer;" onclick="document.getElementById('checkoutModal').style.display='none'">&times;</span>
+            </div>
+            <div class="bkash-card">
+                <p style="font-size:12px;">নিচের বিকাশ (bKash) নম্বরে <b>Send Money</b> করুন:</p>
+                <strong style="color:#e2136e; font-size:18px;">01710084547</strong>
+                <button type="button" onclick="navigator.clipboard.writeText('01710084547'); alert('বিকাশ নম্বর কপি হয়েছে!');" style="background:#e2136e; color:white; border:none; padding:3px 8px; border-radius:4px; font-size:11px; margin-left:5px;">Copy</button>
+                <p style="font-size:12px; margin-top:4px;">পরিশোধযোগ্য: <b id="payAmt" style="color:#16a34a;"></b>৳</p>
+            </div>
+            <form action="/order" method="POST">
+                <input type="hidden" id="inProd" name="product">
+                <input type="hidden" id="inPrice" name="price">
+                <input type="text" name="name" placeholder="আপনার নাম / ইউজারনেম" required>
+                <input type="tel" name="phone" placeholder="আপনার মোবাইল নম্বর" required>
+                <input type="text" name="trxid" placeholder="বিকাশ Transaction ID (TrxID)" required>
+                <button type="submit" class="big-btn" style="background:#e2136e;">অর্ডার কনফার্ম করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)"><div class="nav-icon">🏠</div><span>Home</span></div>
+        <div class="nav-item" onclick="switchTab('fund', this)"><div class="nav-icon">💳</div><span>Add Fund</span></div>
+        <div class="nav-item" onclick="switchTab('reset', this)"><div class="nav-icon">🔄</div><span>Reset</span></div>
+        <div class="nav-item" onclick="switchTab('key', this)"><div class="nav-icon">🎛️</div><span>My Key</span></div>
+        <div class="nav-item" onclick="switchTab('account', this)"><div class="nav-icon">👤</div><span>Account</span></div>
+    </div>
+
+    <script>
+        let selectedPkg = "1 Days";
+
+        function switchTab(tabName, el) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            if(el) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                el.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function filterCards(cat, btn) {
+            if(btn) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            document.querySelectorAll('.p-card').forEach(c => {
+                c.style.display = (cat === 'ALL' || c.getAttribute('data-cat') === cat) ? 'block' : 'none';
+            });
+        }
+
+        function openMaint(name) {
+            document.getElementById('maintName').innerText = name;
+            document.getElementById('maintModal').style.display = 'flex';
+        }
+
+        function setAmt(val) {
+            document.getElementById('depositAmt').value = val;
+        }
+
+        function openPackage(name, type) {
+            document.getElementById('pkgProdName').innerText = name;
+            const list = document.getElementById('pkgOptions');
+            list.innerHTML = '';
+            const items = type === 'coupon' ? [
+                {n: '1 BASIC REDEEM CODE', p: 140}, {n: '2 BASIC REDEEM CODE', p: 280}, {n: '3 BASIC REDEEM CODE', p: 420}
+            ] : [
+                {n: '1 Days', p: 70}, {n: '7 Days', p: 300}, {n: '15 Days', p: 500}, {n: '30 Days', p: 800}
+            ];
+            items.forEach((it, idx) => {
+                const div = document.createElement('div');
+                div.className = 'pkg-option' + (idx === 0 ? ' selected' : '');
+                div.innerHTML = `<span>${it.n}</span><span>${it.p}৳</span>`;
+                div.onclick = () => {
+                    document.querySelectorAll('.pkg-option').forEach(x => x.classList.remove('selected'));
+                    div.classList.add('selected');
+                    selectedPkg = it.n;
+                    document.getElementById('pkgTotal').innerText = it.p;
+                };
+                list.appendChild(div);
+            });
+            selectedPkg = items[0].n;
+            document.getElementById('pkgTotal').innerText = items[0].p;
+            switchTab('package', null);
+        }
+
+        function openCheckout(prod, price) {
+            document.getElementById('inProd').value = prod;
+            document.getElementById('inPrice').value = price;
+            document.getElementById('payAmt').innerText = price;
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+    </script>
+
+    
+
+    <a href="https://wa.me/Sifat2017?s=t" target="_blank" class="support-fab">🎧</a>
+</body>
+</html>
