@@ -121,13 +121,19 @@
     <div id="tab-fund" class="page-section">
         {% if user %}
         <div class="card-box">
-            <h3 style="margin-bottom:8px;">💳 Add Fund (Wallet Top-Up)</h3>
-            <div class="bkash-card">
-                <p style="font-size:12px;">নিচের বিকাশ (bKash) নম্বরে <b>Send Money</b> করুন:</p>
-                <strong style="color:#e2136e; font-size:18px;">01710084547</strong>
-                <button type="button" onclick="navigator.clipboard.writeText('01710084547'); alert('নম্বর কপি হয়েছে!')" style="background:#e2136e; color:white; border:none; padding:3px 8px; border-radius:4px; margin-left:5px;">Copy</button>
+            <h3 style="margin-bottom:10px;">💳 Add Fund (Wallet Top-Up)</h3>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-bottom:10px;">
+                <button type="button" id="mBtn-bKash" onclick="setPayMethod('bKash', '01710084547', '#e2136e')" style="padding:10px 4px; border-radius:10px; border:2px solid #e2136e; background:#fdf2f8; color:#e2136e; font-weight:bold; font-size:12px; cursor:pointer;">bKash</button>
+                <button type="button" id="mBtn-Nagad" onclick="setPayMethod('Nagad', '01710084547', '#f97316')" style="padding:10px 4px; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-weight:bold; font-size:12px; cursor:pointer;">Nagad</button>
+                <button type="button" id="mBtn-Rocket" onclick="setPayMethod('Rocket', '01710084547', '#8b5cf6')" style="padding:10px 4px; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-weight:bold; font-size:12px; cursor:pointer;">Rocket</button>
+            </div>
+            <div id="payInfoCard" class="bkash-card">
+                <p style="font-size:12px;">নিচের <b id="payMethodLabel">bKash</b> নম্বরে <b>Send Money</b> করুন:</p>
+                <strong id="payNumText" style="color:#e2136e; font-size:18px;">01710084547</strong>
+                <button type="button" id="payCopyBtn" onclick="navigator.clipboard.writeText(document.getElementById('payNumText').innerText); alert('নম্বর কপি হয়েছে!')" style="background:#e2136e; color:white; border:none; padding:3px 8px; border-radius:4px; margin-left:5px;">Copy</button>
             </div>
             <form action="/deposit" method="POST">
+                <input type="hidden" id="inPayMethod" name="method" value="bKash">
                 <label style="font-size:12px; font-weight:bold;">কত টাকা পাঠিয়েছেন?</label>
                 <input type="number" id="depAmt" name="amount" value="100" min="10" required>
                 <div class="amt-grid">
@@ -135,8 +141,8 @@
                     <button type="button" class="amt-btn" onclick="document.getElementById('depAmt').value=500">+৳500</button>
                     <button type="button" class="amt-btn" onclick="document.getElementById('depAmt').value=1000">+৳1000</button>
                 </div>
-                <input type="text" name="trxid" placeholder="বিকাশ Transaction ID (TrxID) লিখুন" required>
-                <button type="submit" class="big-btn" style="background:#e2136e;">টাকা যোগ করার রিকোয়েস্ট দিন</button>
+                <input type="text" id="trxInput" name="trxid" placeholder="bKash Transaction ID (TrxID) লিখুন" required>
+                <button type="submit" id="depSubmitBtn" class="big-btn" style="background:#e2136e;">টাকা যোগ করার রিকোয়েস্ট দিন</button>
             </form>
         </div>
         {% else %}
@@ -306,6 +312,27 @@
   </div>
 </div>
 <script>
+function setPayMethod(m, num, color){
+  ["bKash","Nagad","Rocket"].forEach(x => {
+    const b = document.getElementById("mBtn-" + x);
+    b.style.border = "1.5px solid #cbd5e1";
+    b.style.background = "#fff";
+    b.style.color = "#334155";
+  });
+  const act = document.getElementById("mBtn-" + m);
+  act.style.border = "2px solid " + color;
+  act.style.background = "#f8fafc";
+  act.style.color = color;
+  document.getElementById("payMethodLabel").innerText = m;
+  document.getElementById("payNumText").innerText = num;
+  document.getElementById("payNumText").style.color = color;
+  document.getElementById("payCopyBtn").style.background = color;
+  document.getElementById("payInfoCard").style.borderColor = color;
+  document.getElementById("depSubmitBtn").style.background = color;
+  document.getElementById("inPayMethod").value = m;
+  document.getElementById("trxInput").placeholder = m + " Transaction ID (TrxID) লিখুন";
+}
+
 function openSetupModal(pid){
   const d = allPanels.find(x => x.id === pid);
   if(!d) return;

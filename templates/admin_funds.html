@@ -44,7 +44,7 @@
         <div style="font-size:12px; color:#cbd5e1; line-height:1.7;">
             Request ID: <b>#{{ d.id }}</b> | {{ d.time }}<br>
             User Phone: <b style="color:#38bdf8;">{{ d.phone }}</b><br>
-            bKash TrxID: <b style="color:#facc15; font-size:14px;">{{ d.trxid }}</b>
+            Method: <b style="color:#38bdf8;">{{ d.method | default("bKash") }}</b> | TrxID: <b style="color:#facc15; font-size:14px;">{{ d.trxid }}</b>
         </div>
         {% if d.status == 'PENDING' %}
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">

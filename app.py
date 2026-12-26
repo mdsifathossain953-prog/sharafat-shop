@@ -172,7 +172,7 @@ def deposit():
     if not phone:
         return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
     deps = read_json("deposits.json", [])
-    deps.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "amount": int(request.form.get("amount", 0)), "trxid": request.form.get("trxid", "").strip(), "status": "PENDING"})
+    deps.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "method": request.form.get("method", "bKash").strip(), "amount": int(request.form.get("amount", 0)), "trxid": request.form.get("trxid", "").strip(), "status": "PENDING"})
     write_json("deposits.json", deps)
     return redirect(url_for("home", msg="✅ Add Fund রিকোয়েস্ট জমা হয়েছে!"))
 
