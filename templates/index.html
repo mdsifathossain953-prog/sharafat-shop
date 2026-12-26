@@ -255,31 +255,7 @@
         {% endif %}
     </div>
 
-    <a href="/logout" style="display:block; text-align:center; background:#dc2626; color:white; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold;">🚪 Logout</a>
-        {% else %}
-        <div class="card-box">
-            <h3 style="margin-bottom:8px;">🔑 Login করুন</h3>
-            <form action="/auth" method="POST">
-                <input type="hidden" name="action" value="login">
-                <input type="tel" name="phone" placeholder="মোবাইল নম্বর" required>
-                <input type="password" name="password" placeholder="পাসওয়ার্ড" required>
-                <button type="submit" class="big-btn">Login</button>
-            </form>
-        </div>
-        <div class="card-box">
-            <h3 style="margin-bottom:8px;">📝 নতুন অ্যাকাউন্ট খুলুন (Sign Up)</h3>
-            <form action="/auth" method="POST">
-                <input type="hidden" name="action" value="register">
-                <input type="text" name="name" placeholder="আপনার নাম" required>
-                <input type="tel" name="phone" placeholder="মোবাইল নম্বর" required>
-                <input type="password" name="password" placeholder="নতুন পাসওয়ার্ড দিন" required>
-                <button type="submit" class="big-btn" style="background:#2563eb;">Create Account</button>
-            </form>
-        </div>
-        {% endif %}
-    </div>
-
-    <a href="https:https://wa.meSifat2017?s=t" target="_blank" class="support-fab">🎧</a>
+    <a href="https://wa.me" target="_blank" class="support-fab">🎧</a>
 
     <div class="bottom-nav">
         <div class="nav-item active" onclick="switchTab('home', this)"><div class="nav-icon">🏠</div><span>Home</span></div>
