@@ -36,7 +36,7 @@
     "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706",
+    "img": "https://placehold.co",
     "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
@@ -56,8 +56,7 @@
         "n": "30 Days",
         "p": 350
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "dolphin",
@@ -216,6 +215,32 @@
       {
         "n": "3 REDEEM CODE",
         "p": 420
+      }
+    ]
+  },
+  {
+    "id": "p627",
+    "title": "BR MODS PC",
+    "cat": "PC",
+    "price": 50,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Day",
+        "p": 50
+      },
+      {
+        "n": "10 Day",
+        "p": 170
+      },
+      {
+        "n": "30 Day",
+        "p": 350
       }
     ]
   }
