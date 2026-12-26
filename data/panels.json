@@ -3,7 +3,7 @@
     "id": "hg",
     "title": "HG CHEATS",
     "cat": "NON ROOT",
-    "price": 60,
+    "price": 50,
     "disc": "-10%",
     "status": "BUY",
     "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020691",
@@ -12,19 +12,7 @@
     "pkgs": [
       {
         "n": "1 Day",
-        "p": 60
-      },
-      {
-        "n": "7 Days",
-        "p": 250
-      },
-      {
-        "n": "15 Days",
-        "p": 420
-      },
-      {
-        "n": "30 Days",
-        "p": 700
+        "p": 50
       }
     ],
     "dl_link": ""
