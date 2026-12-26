@@ -62,6 +62,6 @@
     "method": "bKash",
     "amount": 2000,
     "trxid": "Yty",
-    "status": "PENDING"
+    "status": "APPROVED"
   }
 ]
