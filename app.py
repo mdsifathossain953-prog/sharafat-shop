@@ -106,6 +106,9 @@ def parse_pkgs(raw_text, fallback_price):
 
 @app.route("/")
 def home():
+    ref = request.args.get("ref", "").strip()
+    if ref:
+        session["ref_by"] = ref
     panels = get_panels()
     users = read_json("users.json", {})
     phone = session.get("user_phone")
@@ -130,7 +133,10 @@ def auth():
     if action == "register":
         if phone in users:
             return redirect(url_for("home", err="এই নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা আছে!"))
-        users[phone] = {"name": name, "phone": phone, "gmail": gmail, "password": password, "balance": 0, "spent": 0, "deposited": 0}
+        ref_by = session.get("ref_by", "")
+        if ref_by == phone:
+            ref_by = ""
+        users[phone] = {"name": name, "phone": phone, "gmail": gmail, "password": password, "balance": 0, "spent": 0, "deposited": 0, "ref_by": ref_by, "ref_history": []}
         write_json("users.json", users)
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ অ্যাকাউন্ট তৈরি সফল হয়েছে!"))
@@ -230,6 +236,14 @@ def deposit_action():
                     amt = int(d.get("amount", 0))
                     users[mk]["balance"] = int(users[mk].get("balance", 0)) + amt
                     users[mk]["deposited"] = int(users[mk].get("deposited", 0)) + amt
+                    ref_p = users[mk].get("ref_by", "")
+                    if ref_p:
+                        rk = ref_p if ref_p in users else next((k for k in users if norm_phone(k) == norm_phone(ref_p)), None)
+                        if rk and rk != mk:
+                            bonus = max(1, int(round(amt * 0.05)))
+                            users[rk]["balance"] = int(users[rk].get("balance", 0)) + bonus
+                            hist = users[rk].setdefault("ref_history", [])
+                            hist.append({"time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "from": users[mk].get("name", mk), "bonus": bonus})
             else:
                 d["status"] = "REJECTED"
     write_json("deposits.json", deps)

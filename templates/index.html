@@ -237,7 +237,17 @@
                 <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('refLink').value); alert('Referral Link কপি হয়েছে!')" style="background:#0f7a1c; color:white; border:none; padding:0 14px; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer;">📋 Copy</button>
             </div>
             <strong style="font-size:13px;">Bonus History</strong>
-            <p style="text-align:center; color:#94a3b8; font-size:12px; padding:14px 0;">No bonus earned yet</p>
+            {% set rhist = user.ref_history | default([]) %}
+            {% if rhist %}
+              {% for h in rhist[::-1] %}
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:12px;">
+                <div><b style="color:#0f172a;">{{ h.from }}</b><br><small style="color:#64748b;">{{ h.time }}</small></div>
+                <span style="color:#16a34a; font-weight:bold;">+{{ h.bonus }}৳</span>
+              </div>
+              {% endfor %}
+            {% else %}
+              <p style="text-align:center; color:#94a3b8; font-size:12px; padding:14px 0;">No bonus earned yet</p>
+            {% endif %}
         </div>
 
         <a href="/logout" style="display:block; text-align:center; background:#dc2626; color:white; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:8px;">🚪 Logout</a>
