@@ -268,5 +268,30 @@
         "p": 2200
       }
     ]
+  },
+  {
+    "id": "p165",
+    "title": "BR MODS PC",
+    "cat": "PC",
+    "price": 50,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
+    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Day",
+        "p": 50
+      },
+      {
+        "n": "10 Day",
+        "p": 170
+      },
+      {
+        "n": "30 Day",
+        "p": 340
+      }
+    ]
   }
 ]
