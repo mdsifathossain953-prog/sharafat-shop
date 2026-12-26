@@ -177,22 +177,24 @@ def add_panel():
         "img": img, "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।", "apk": True,
         "pkgs": [{"n": "1 Day", "p": p1}, {"n": "7 Days", "p": int(request.form.get("p7", 200))}, {"n": "30 Days", "p": int(request.form.get("p30", 500))}]
     })
-    write_json("panels.json", panels)return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
+    write_json("panels.json", panels)
+    return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
 @app.route("/admin/edit_panel", methods=["POST"])
 def edit_panel():
-if request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
-panels = get_panels()
-pid = request.form.get("pid")
-if request.form.get("action") == "delete":
-panels = [p for p in panels if p["id"] != pid]
-else:
-new_p = int(request.form.get("price", 50))
-for p in panels:
-if p["id"] == pid:
-p["price"] = new_p
-p["status"] = request.form.get("status")
-if p["pkgs"]: p["pkgs"][0]["p"] = new_p
-write_json("panels.json", panels)
-return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
-if name == "main":
-app.run(host="0.0.0.0", port=80)
+    if request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
+    panels = get_panels()
+    pid = request.form.get("pid")
+    if request.form.get("action") == "delete":
+        panels = [p for p in panels if p["id"] != pid]
+    else:
+        new_p = int(request.form.get("price", 50))
+        for p in panels:
+            if p["id"] == pid:
+                p["price"] = new_p
+                p["status"] = request.form.get("status")
+                if p["pkgs"]: p["pkgs"][0]["p"] = new_p
+    write_json("panels.json", panels)
+    return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=80)
