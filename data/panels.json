@@ -136,7 +136,7 @@
     "price": 51,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020687",
     "setup": "Spider APK ডাউনলোড করে লগইন করুন।",
     "apk": true,
     "pkgs": [
@@ -146,19 +146,18 @@
       },
       {
         "n": "7 DAYS",
-        "p": 250,
-        "out": true
+        "p": 250
       },
       {
         "n": "15 DAYS",
-        "p": 380,
-        "out": true
+        "p": 380
       },
       {
         "n": "30 DAYS",
         "p": 440
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "hiji",
