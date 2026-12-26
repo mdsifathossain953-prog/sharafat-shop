@@ -185,8 +185,6 @@ def order():
     phone = session.get("user_phone")
     if not phone:
         return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
-    if int(request.form.get("amount", 0)) < 10:
-        return redirect(url_for("home", err="❌ সর্বনিম্ন Add Fund ১০ টাকা (10৳)!"))
     users = read_json("users.json", {})
     user = users.get(phone)
     price = int(request.form.get("price", 0))
