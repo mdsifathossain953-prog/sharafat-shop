@@ -4,7 +4,7 @@ from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
-ADMIN_PASS = "sharafat123"  # আপনার অ্যাডমিন পাসওয়ার্ড
+ADMIN_PASS = "sharafat123"
 
 def load_orders():
     orders = []
@@ -58,7 +58,7 @@ def admin():
         if request.form.get('password') == ADMIN_PASS:
             return render_template('admin.html', logged_in=True, orders=load_orders()[::-1], pw=ADMIN_PASS)
         else:
-            error = "❌ ভুল পাসওয়ার্ড দিয়েছেন!"
+            error = "Wrong Password!"
     return render_template('admin.html', logged_in=False, error=error)
 
 @app.route('/admin/update', methods=['POST'])
