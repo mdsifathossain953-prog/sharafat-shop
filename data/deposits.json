@@ -5,7 +5,7 @@
     "phone": "01710084547",
     "amount": 20,
     "trxid": "DKU888ZSCC",
-    "status": "PENDING"
+    "status": "APPROVED"
   },
   {
     "id": "82049",
@@ -13,6 +13,6 @@
     "phone": "01710084547",
     "amount": 100,
     "trxid": "DKU888ZSCC",
-    "status": "PENDING"
+    "status": "APPROVED"
   }
 ]
