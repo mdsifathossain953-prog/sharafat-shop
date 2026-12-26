@@ -118,7 +118,9 @@ def home():
         return redirect(url_for("home", err="🚫 আপনার অ্যাকাউন্টটি ব্যান (Ban) করা হয়েছে!"))
     all_orders = read_json("orders.json", [])
     my_orders = [o for o in all_orders if o.get("phone") == phone][::-1] if phone else []
-    return render_template("index.html", user=user, orders=my_orders, panels=panels, panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
+    all_deps = read_json("deposits.json", [])
+    my_deps = [d for d in all_deps if norm_phone(d.get("phone", "")) == norm_phone(phone)][::-1] if phone else []
+    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, panels=panels, panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
 
 @app.route("/auth", methods=["GET", "POST"])
 def auth():
