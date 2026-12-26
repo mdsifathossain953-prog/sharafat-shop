@@ -76,6 +76,14 @@ def get_panels():
     if p is None:
         write_json("panels.json", DEFAULT_PANELS)
         return DEFAULT_PANELS
+    changed = False
+    for item in p:
+        if "GLORY" in item.get("title", "").upper() or item.get("cat") == "COUPON":
+            if item.get("cat") != "GLORY":
+                item["cat"] = "GLORY"
+                changed = True
+    if changed:
+        write_json("panels.json", p)
     return p
 
 @app.route("/")
