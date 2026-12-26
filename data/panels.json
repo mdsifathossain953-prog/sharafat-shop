@@ -136,7 +136,7 @@
     "price": 51,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020687",
+    "img": "https://placehold.co",
     "setup": "Spider APK ডাউনলোড করে লগইন করুন।",
     "apk": true,
     "pkgs": [
@@ -146,18 +146,19 @@
       },
       {
         "n": "7 DAYS",
-        "p": 250
+        "p": 250,
+        "out": true
       },
       {
         "n": "15 DAYS",
-        "p": 380
+        "p": 380,
+        "out": true
       },
       {
         "n": "30 DAYS",
         "p": 440
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "hiji",
@@ -212,9 +213,9 @@
     "price": 50,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.coBR+MOD+PC",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
     "setup": "অ্যাপ ইনস্টল করে Key বসান।",
-    "dl_link": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
+    "dl_link": "",
     "apk": true,
     "pkgs": [
       {
