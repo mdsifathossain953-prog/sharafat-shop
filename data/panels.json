@@ -6,7 +6,7 @@
     "price": 60,
     "disc": "-10%",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020691",
+    "img": "https://placehold.co",
     "setup": "Root এবং Non-Root উভয় ফোনে চলবে।",
     "apk": true,
     "pkgs": [
@@ -26,74 +26,37 @@
         "n": "30 Days",
         "p": 700
       }
-    ]
-  },
-  {
-    "id": "p788",
-    "title": "DRIP CLIENT APK MOD",
-    "cat": "NON ROOT",
-    "price": 10,
-    "disc": "",
-    "status": "MAINT",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020711",
-    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "3 Hours",
-        "p": 10
-      },
-      {
-        "n": "6 Hours",
-        "p": 26
-      },
-      {
-        "n": "1 Day",
-        "p": 35
-      },
-      {
-        "n": "3 Day",
-        "p": 60
-      },
-      {
-        "n": "7 Day",
-        "p": 120
-      },
-      {
-        "n": "30 Day",
-        "p": 350
-      }
-    ]
+    ],
+    "dl_link": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020691"
   },
   {
     "id": "br",
     "title": "BR MODS - ROOT",
     "cat": "ROOT",
-    "price": 35,
+    "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020680",
-    "setup": "সব ধরনের  Root দিয়েই খেলতে পারবেন.!",
+    "img": "https://placehold.co",
+    "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
       {
         "n": "1 Day",
-        "p": 35
+        "p": 34
       },
       {
         "n": "7 Days",
-        "p": 125
+        "p": 119
       },
       {
         "n": "15 Days",
-        "p": 230
+        "p": 213
       },
       {
         "n": "30 Days",
-        "p": 380
+        "p": 350
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "dolphin",
@@ -102,8 +65,8 @@
     "price": 500,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020683",
-    "setup": "KPM & KERNAL LOADER দরকার তাই অবস্যই Apatch/FolkPatch এ রুট থাকতে হবে।",
+    "img": "https://placehold.co",
+    "setup": "Root পারমিশন আবশ্যক।",
     "apk": true,
     "pkgs": [
       {
@@ -118,38 +81,7 @@
         "n": "30 Days",
         "p": 1400
       }
-    ],
-    "dl_link": ""
-  },
-  {
-    "id": "p609",
-    "title": "ANGRY MOD",
-    "cat": "ROOT",
-    "price": 70,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020684",
-    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Day",
-        "p": 70
-      },
-      {
-        "n": "7 Day",
-        "p": 300
-      },
-      {
-        "n": "15 Day",
-        "p": 500
-      },
-      {
-        "n": "30 Days",
-        "p": 800
-      }
-    ],
-    "dl_link": "https://www.mediafire.com/file/7zoznz1egizsk7l/Java+Version+2.0.apk/file"
+    ]
   },
   {
     "id": "titan",
@@ -158,7 +90,7 @@
     "price": 43,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020686",
+    "img": "https://placehold.co",
     "setup": "Titan APK ইনস্টল করে Key বসান।",
     "apk": true,
     "pkgs": [
@@ -187,7 +119,7 @@
     "price": 82,
     "disc": "-20%",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020685",
+    "img": "https://placehold.co",
     "setup": "Hex Blade ফাইল ওপেন করুন।",
     "apk": true,
     "pkgs": [
@@ -213,28 +145,30 @@
     "id": "spider",
     "title": "SPIDER ROOT",
     "cat": "ROOT",
-    "price": 70,
+    "price": 51,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020687",
+    "img": "https://placehold.co",
     "setup": "Spider APK ডাউনলোড করে লগইন করুন।",
     "apk": true,
     "pkgs": [
       {
         "n": "1 DAYS",
-        "p": 70
+        "p": 51
       },
       {
         "n": "7 DAYS",
-        "p": 290
+        "p": 250,
+        "out": true
       },
       {
         "n": "15 DAYS",
-        "p": 420
+        "p": 380,
+        "out": true
       },
       {
         "n": "30 DAYS",
-        "p": 540
+        "p": 440
       }
     ]
   },
@@ -245,7 +179,7 @@
     "price": 85,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020688",
+    "img": "https://placehold.co",
     "setup": "Kernel Root পারমিশন দিন।",
     "apk": true,
     "pkgs": [
@@ -260,121 +194,13 @@
     ]
   },
   {
-    "id": "p357",
-    "title": "FOV CHEATS",
-    "cat": "ROOT",
-    "price": 90,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020709",
-    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Day",
-        "p": 90
-      },
-      {
-        "n": "7Day",
-        "p": 400
-      },
-      {
-        "n": "15 Day",
-        "p": 700
-      },
-      {
-        "n": "30 Day",
-        "p": 1000
-      }
-    ]
-  },
-  {
-    "id": "p319",
-    "title": "DELTA MODS",
-    "cat": "ROOT",
-    "price": 50,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020710",
-    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Day",
-        "p": 50
-      },
-      {
-        "n": "7 Day",
-        "p": 200
-      },
-      {
-        "n": "15 Day",
-        "p": 360
-      },
-      {
-        "n": "30 Day",
-        "p": 500
-      }
-    ]
-  },
-  {
-    "id": "p964",
-    "title": "MIGUL KING IOS",
-    "cat": "IOS",
-    "price": 340,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020695",
-    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Day",
-        "p": 340
-      },
-      {
-        "n": "7 Day",
-        "p": 1190
-      },
-      {
-        "n": "30 Days",
-        "p": 2200
-      }
-    ]
-  },
-  {
-    "id": "p165",
-    "title": "BR MODS PC",
-    "cat": "PC",
-    "price": 50,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
-    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Day",
-        "p": 50
-      },
-      {
-        "n": "10 Day",
-        "p": 170
-      },
-      {
-        "n": "30 Day",
-        "p": 340
-      }
-    ]
-  },
-  {
     "id": "glory",
     "title": "FF GLORY PRO",
     "cat": "GLORY",
     "price": 140,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020690",
+    "img": "https://placehold.co",
     "setup": "কেনার পর কুপন কোড রিডিম করুন।",
     "apk": false,
     "pkgs": [
