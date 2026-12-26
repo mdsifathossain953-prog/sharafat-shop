@@ -144,7 +144,7 @@
     "id": "spider",
     "title": "SPIDER ROOT",
     "cat": "ROOT",
-    "price": 51,
+    "price": 70,
     "disc": "",
     "status": "BUY",
     "img": "https://placehold.co",
@@ -153,21 +153,19 @@
     "pkgs": [
       {
         "n": "1 DAYS",
-        "p": 51
+        "p": 70
       },
       {
         "n": "7 DAYS",
-        "p": 250,
-        "out": true
+        "p": 290
       },
       {
         "n": "15 DAYS",
-        "p": 380,
-        "out": true
+        "p": 420
       },
       {
         "n": "30 DAYS",
-        "p": 440
+        "p": 540
       }
     ]
   },
