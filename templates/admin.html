@@ -30,6 +30,7 @@
     {% if logged_in %}
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
         <a href="/admin" style="background:#2563eb; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">📦 Panel Orders</a>
+        <a href="/admin" style="background:#16a34a; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">🔄 Refresh Admin</a>
         <a href="/admin/funds" style="background:#d97706; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">💰 Add Fund Page ({{ pending_deps | default(0) }}) ➔</a>
     </div>
     {% endif %}
