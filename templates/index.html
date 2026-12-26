@@ -184,7 +184,7 @@ function toggleTopMenu(){
   const c = document.getElementById('spinCanvas');
   if(!c) return;
   const ctx = c.getContext('2d');
-  const items = ['10 ৳','20 ৳','40 ৳','80 ৳','160 ৳','320 ৳'];
+  const items = {{ spin_prizes | tojson }}.map(x => x + ' ৳');
   const colors = ['#f43f5e','#d946ef','#3b82f6','#22d3ee','#eab308','#bef264'];
   const arc = Math.PI * 2 / items.length;
   for(let i=0; i<items.length; i++){

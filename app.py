@@ -112,6 +112,21 @@ def gen_ref_code(users):
         if c not in used:
             return c
 
+def get_spin_prizes():
+    cfg = read_json("spin_cfg.json", {"prizes": [10, 20, 40, 80, 160, 320]})
+    p = cfg.get("prizes", [10, 20, 40, 80, 160, 320])
+    return p if len(p) == 6 else [10, 20, 40, 80, 160, 320]
+
+@app.route("/admin/spin_prizes", methods=["POST"])
+def update_spin_prizes():
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    raw = request.form.get("prizes_csv", "")
+    nums = [int(x.strip()) for x in raw.split(",") if x.strip().isdigit()]
+    if len(nums) == 6:
+        write_json("spin_cfg.json", {"prizes": nums})
+    return redirect(url_for("admin"))
+
 def get_site_logo():
     cfg = read_json("site_cfg.json", {"logo": "https://placehold.co"})
     return cfg.get("logo", "https://placehold.co")
@@ -146,7 +161,7 @@ def home():
     my_deps = [d for d in all_deps if norm_phone(d.get("phone", "")) == norm_phone(phone)][::-1] if phone else []
     all_resets = read_json("resets.json", [])
     my_resets = [r for r in all_resets if r.get("phone") == phone][::-1] if phone else []
-    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, resets=my_resets, panels=panels, site_logo=get_site_logo(), panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
+    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, resets=my_resets, panels=panels, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
 
 @app.route("/auth", methods=["GET", "POST"])
 def auth():
@@ -262,8 +277,8 @@ def admin_resets():
             return redirect(url_for("admin_resets"))
         err = "Wrong Password!"
     if not session.get("is_admin"):
-        return render_template("admin_resets.html", logged_in=False, site_logo=get_site_logo(), error=err)
-    return render_template("admin_resets.html", logged_in=True, resets=read_json("resets.json", [])[::-1], site_logo=get_site_logo(), pw=ADMIN_PASS)
+        return render_template("admin_resets.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), error=err)
+    return render_template("admin_resets.html", logged_in=True, resets=read_json("resets.json", [])[::-1], site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), pw=ADMIN_PASS)
 
 @app.route("/admin/reset_action", methods=["POST"])
 def reset_action():
@@ -290,7 +305,7 @@ def spin_wheel():
     spins = int(user.get("spins", 0))
     if spins <= 0:
         return {"ok": False, "err": "কোনো Free Spin নেই! প্রতি ২০০৳ Add Fund করলে ১টি স্পিন পাবেন।"}
-    prizes = [10, 20, 40, 80, 160, 320]
+    prizes = get_spin_prizes() [10, 20, 40, 80, 160, 320]
     weights = [45, 25, 15, 8, 5, 2]
     won = random.choices(prizes, weights=weights, k=1)[0]
     idx = prizes.index(won)
@@ -313,8 +328,8 @@ def admin():
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
         all_resets = read_json("resets.json", [])
         pending_resets = sum(1 for r in all_resets if r.get("status") == "PENDING")
-        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, pending_resets=pending_resets, resets=read_json("resets.json", [])[::-1], panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
-    return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), error=err)
+        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, pending_resets=pending_resets, resets=read_json("resets.json", [])[::-1], panels=get_panels(), site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+    return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])
 def admin_funds():
@@ -326,8 +341,8 @@ def admin_funds():
             return redirect(url_for("admin_funds"))
         err = "Wrong Password!"
     if not session.get("is_admin"):
-        return render_template("admin_funds.html", logged_in=False, site_logo=get_site_logo(), error=err)
-    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], site_logo=get_site_logo(), pw=ADMIN_PASS)
+        return render_template("admin_funds.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), error=err)
+    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), pw=ADMIN_PASS)
 
 @app.route("/admin/deposit_action", methods=["POST"])
 def deposit_action():
