@@ -53,7 +53,7 @@
     "price": 500,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020683",
+    "img": "https://placehold.co",
     "setup": "Root পারমিশন আবশ্যক।",
     "apk": true,
     "pkgs": [
@@ -69,8 +69,7 @@
         "n": "30 Days",
         "p": 1400
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "titan",
@@ -79,7 +78,7 @@
     "price": 43,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020686",
     "setup": "Titan APK ইনস্টল করে Key বসান।",
     "apk": true,
     "pkgs": [
@@ -99,7 +98,8 @@
         "n": "30 Days",
         "p": 425
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "hex",
