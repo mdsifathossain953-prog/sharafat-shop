@@ -176,7 +176,7 @@ def order():
     user["balance"] -= price
     user["spent"] = user.get("spent", 0) + price
     write_json("users.json", users)
-    orders = read_json("orders.json", [])return redirect(url_for("admin"))
+    orders = read_json("orders.json", [])
 @app.route("/admin/order_status", methods=["POST"])
 def order_status():
 if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
