@@ -1,0 +1,20 @@
+{
+  "name": "Sharafat Admin App",
+  "short_name": "Admin Panel",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "https://placehold.co",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://placehold.co",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
