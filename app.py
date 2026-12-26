@@ -24,7 +24,7 @@ GH_REPO = "mdsifathossain953-prog/sharafat-shop"
 
 def read_json(fn, default):
     if GH_TOKEN:
-        url = "https://api." + "https://github.com" + GH_REPO + "/contents/data/" + fn
+        url = "https:" + "https://github.com" + GH_REPO + "/contents/data/" + fn
         req = urllib.request.Request(url, headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
         try:
             with urllib.request.urlopen(req, timeout=8) as res:
@@ -42,7 +42,7 @@ def write_json(fn, data):
     raw = json.dumps(data, ensure_ascii=False, indent=2)
     with open(fn, "w", encoding="utf-8") as f: f.write(raw)
     if GH_TOKEN:
-        url = "https://api." + "https://github.com" + GH_REPO + "/contents/data/" + fn
+        url = "https:" + "https://github.com" + GH_REPO + "/contents/data/" + fn
         sha = None
         try:
             req = urllib.request.Request(url, headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
