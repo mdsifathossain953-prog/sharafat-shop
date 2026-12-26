@@ -8,6 +8,7 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "ROCKETMOD-6JSV"
+    "key": "ROCKETMOD-6JSV",
+    "admin_hidden": true
   }
 ]
