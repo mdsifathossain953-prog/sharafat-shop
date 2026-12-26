@@ -182,12 +182,13 @@ def admin():
     if request.method == "POST":
         if request.form.get("password") == ADMIN_PASS:
             session["is_admin"] = True
+            return redirect(url_for("admin"))
         else:
             err = "Wrong Password!"
     if session.get("is_admin"):
         deps = read_json("deposits.json", [])
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
-        return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=deps[::-1], pending_deps=pending_deps, panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+        return redirect(url_for("admin"))[::-1], deposits=deps[::-1], pending_deps=pending_deps, panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
     return render_template("admin.html", logged_in=False, error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])
@@ -196,6 +197,7 @@ def admin_funds():
     if request.method == "POST" and "password" in request.form:
         if request.form.get("password") == ADMIN_PASS:
             session["is_admin"] = True
+            return redirect(url_for("admin_funds"))
         else:
             err = "Wrong Password!"
     if not session.get("is_admin"):
@@ -266,7 +268,7 @@ def order_status():
                 if key_val:
                     o["key"] = key_val
     write_json("orders.json", orders)
-    return render_template("admin.html", logged_in=True, orders=orders[::-1], deposits=read_json("deposits.json", [])[::-1], panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+    return redirect(url_for("admin"))[::-1], panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
 
 def parse_pkgs(raw_text, fallback_price):
     pkgs = []
