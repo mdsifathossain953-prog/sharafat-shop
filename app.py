@@ -250,6 +250,23 @@ def add_panel():
     write_json("panels.json", panels)
     return redirect(url_for("admin"))
 
+@app.route("/admin/move_panel", methods=["POST"])
+def move_panel():
+    if request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    panels = get_panels()
+    pid = request.form.get("pid")
+    direction = request.form.get("dir")
+    idx = next((i for i, p in enumerate(panels) if p["id"] == pid), -1)
+    if idx != -1:
+        if direction == "up" and idx > 0:
+            panels[idx], panels[idx - 1] = panels[idx - 1], panels[idx]
+            write_json("panels.json", panels)
+        elif direction == "down" and idx < len(panels) - 1:
+            panels[idx], panels[idx + 1] = panels[idx + 1], panels[idx]
+            write_json("panels.json", panels)
+    return redirect(url_for("admin"))
+
 @app.route("/admin/edit_panel", methods=["POST"])
 def edit_panel():
     if request.form.get("pw") != ADMIN_PASS:
