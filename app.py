@@ -11,6 +11,7 @@ GH_TOKEN = os.environ.get("GH_TOKEN", "")
 GH_REPO = "mdsifathossain953-prog/sharafat-shop"
 _CACHE = {}
 _GH_LOCK = threading.Lock()
+LAST_GH_STATUS = "Ready"
 
 DEFAULT_PANELS = [
     {"id": "hg", "title": "HG CHEATS", "cat": "NON ROOT", "price": 60, "disc": "-10%", "status": "BUY", "img": "https://placehold.co", "setup": "Root এবং Non-Root উভয় ফোনে চলবে।", "apk": True, "pkgs": [{"n": "1 Day", "p": 60}, {"n": "7 Days", "p": 250}, {"n": "15 Days", "p": 420}, {"n": "30 Days", "p": 700}]},
@@ -55,24 +56,28 @@ def read_json(fn, default):
     return default
 
 def _do_push(fn, raw):
+    global LAST_GH_STATUS
     if not GH_TOKEN:
+        LAST_GH_STATUS = "❌ GH_TOKEN Missing on Render"
         return
-    url = gh_url(fn)
+    api = f"https://github.com{GH_REPO}/contents/data/{fn}"
+    hdrs = {"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github+json", "User-Agent": "sharafat-shop"}
     sha = None
     try:
-        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
-        with urllib.request.urlopen(req, timeout=6) as res:
-            sha = json.loads(res.read().decode("utf-8")).get("sha")
+        req = urllib.request.Request(api + "?ref=" + GH_BRANCH, headers=hdrs)
+        with urllib.request.urlopen(req, timeout=8) as r:
+            sha = json.loads(r.read().decode()).get("sha")
     except Exception:
         pass
-    payload = {"message": "sync " + fn, "content": base64.b64encode(raw.encode("utf-8")).decode("utf-8")}
+    body = {"message": f"sync {fn}", "content": base64.b64encode(raw.encode("utf-8")).decode("ascii"), "branch": GH_BRANCH}
     if sha:
-        payload["sha"] = sha
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="PUT", headers={"Authorization": "Bearer " + GH_TOKEN, "Content-Type": "application/json"})
+        body["sha"] = sha
     try:
-        urllib.request.urlopen(req, timeout=6)
-    except Exception:
-        pass
+        req2 = urllib.request.Request(api, data=json.dumps(body).encode("utf-8"), headers={**hdrs, "Content-Type": "application/json"}, method="PUT")
+        with urllib.request.urlopen(req2, timeout=8) as r2:
+            LAST_GH_STATUS = "✅ Cloud Saved"
+    except Exception as e:
+        LAST_GH_STATUS = f"❌ Sync Error: {e}"
 
 def _bg_push(fn, raw):
     with _GH_LOCK:
@@ -175,7 +180,7 @@ def home():
     my_deps = [d for d in all_deps if norm_phone(d.get("phone", "")) == norm_phone(phone)][::-1] if phone else []
     all_resets = read_json("resets.json", [])
     my_resets = [r for r in all_resets if r.get("phone") == phone][::-1] if phone else []
-    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, resets=my_resets, panels=panels, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), spin_winners=read_json("spin_winners.json", [])[::-1], panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
+    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, resets=my_resets, panels=panels, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), gh_status=LAST_GH_STATUS, spin_winners=read_json("spin_winners.json", [])[::-1], panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
 
 @app.route("/auth", methods=["GET", "POST"])
 def auth():
@@ -291,8 +296,8 @@ def admin_resets():
             return redirect(url_for("admin_resets"))
         err = "Wrong Password!"
     if not session.get("is_admin"):
-        return render_template("admin_resets.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), spin_winners=read_json("spin_winners.json", [])[::-1], error=err)
-    return render_template("admin_resets.html", logged_in=True, resets=read_json("resets.json", [])[::-1], site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), spin_winners=read_json("spin_winners.json", [])[::-1], pw=ADMIN_PASS)
+        return render_template("admin_resets.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), gh_status=LAST_GH_STATUS, spin_winners=read_json("spin_winners.json", [])[::-1], error=err)
+    return render_template("admin_resets.html", logged_in=True, resets=read_json("resets.json", [])[::-1], site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), gh_status=LAST_GH_STATUS, spin_winners=read_json("spin_winners.json", [])[::-1], pw=ADMIN_PASS)
 
 @app.route("/admin/reset_action", methods=["POST"])
 def reset_action():
@@ -350,8 +355,8 @@ def admin():
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
         all_resets = read_json("resets.json", [])
         pending_resets = sum(1 for r in all_resets if r.get("status") == "PENDING")
-        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, pending_resets=pending_resets, resets=read_json("resets.json", [])[::-1], panels=get_panels(), site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), spin_winners=read_json("spin_winners.json", [])[::-1], users=read_json("users.json", {}), pw=ADMIN_PASS)
-    return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), spin_winners=read_json("spin_winners.json", [])[::-1], error=err)
+        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, pending_resets=pending_resets, resets=read_json("resets.json", [])[::-1], panels=get_panels(), site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), gh_status=LAST_GH_STATUS, spin_winners=read_json("spin_winners.json", [])[::-1], users=read_json("users.json", {}), pw=ADMIN_PASS)
+    return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), gh_status=LAST_GH_STATUS, spin_winners=read_json("spin_winners.json", [])[::-1], error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])
 def admin_funds():
@@ -363,8 +368,8 @@ def admin_funds():
             return redirect(url_for("admin_funds"))
         err = "Wrong Password!"
     if not session.get("is_admin"):
-        return render_template("admin_funds.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), spin_winners=read_json("spin_winners.json", [])[::-1], error=err)
-    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), spin_winners=read_json("spin_winners.json", [])[::-1], pw=ADMIN_PASS)
+        return render_template("admin_funds.html", logged_in=False, site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), gh_status=LAST_GH_STATUS, spin_winners=read_json("spin_winners.json", [])[::-1], error=err)
+    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], site_logo=get_site_logo(), spin_prizes=get_spin_prizes(), gh_status=LAST_GH_STATUS, spin_winners=read_json("spin_winners.json", [])[::-1], pw=ADMIN_PASS)
 
 @app.route("/admin/deposit_action", methods=["POST"])
 def deposit_action():
