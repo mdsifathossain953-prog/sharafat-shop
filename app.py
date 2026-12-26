@@ -162,8 +162,12 @@ def order_status():
     if request.form.get("status") == "DELETE":
         orders = [o for o in orders if o["serial"] != request.form.get("serial")]
     else:
+        key_val = request.form.get("delivery_key", "").strip()
         for o in orders:
-            if o["serial"] == request.form.get("serial"): o["status"] = request.form.get("status")
+            if o["serial"] == request.form.get("serial"):
+                o["status"] = request.form.get("status")
+                if key_val:
+                    o["key"] = key_val
     write_json("orders.json", orders)
     return render_template("admin.html", logged_in=True, orders=orders[::-1], deposits=read_json("deposits.json", [])[::-1], panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
 
