@@ -6,7 +6,7 @@
     "price": 60,
     "disc": "-10%",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020691",
     "setup": "Root এবং Non-Root উভয় ফোনে চলবে।",
     "apk": true,
     "pkgs": [
@@ -26,7 +26,8 @@
         "n": "30 Days",
         "p": 700
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "br",

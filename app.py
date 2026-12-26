@@ -31,12 +31,17 @@ def gh_url(fn):
 def read_json(fn, default):
     if fn in _CACHE:
         return _CACHE[fn]
+    dp = os.path.join("data", fn)
+    if os.path.exists(dp) and not os.path.exists(fn):
+        with open(dp, "r", encoding="utf-8") as f:
+            _CACHE[fn] = json.load(f)
+            return _CACHE[fn]
     if os.path.exists(fn):
         with open(fn, "r", encoding="utf-8") as f:
             _CACHE[fn] = json.load(f)
             return _CACHE[fn]
     if GH_TOKEN:
-        req = urllib.request.Request(gh_url(fn), headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
+        req = urllib.request.Request(gh_url(fn), headers={"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
         try:
             with urllib.request.urlopen(req, timeout=6) as res:
                 info = json.loads(res.read().decode("utf-8"))
@@ -55,7 +60,7 @@ def _do_push(fn, raw):
     url = gh_url(fn)
     sha = None
     try:
-        req = urllib.request.Request(url, headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
         with urllib.request.urlopen(req, timeout=6) as res:
             sha = json.loads(res.read().decode("utf-8")).get("sha")
     except Exception:
@@ -63,7 +68,7 @@ def _do_push(fn, raw):
     payload = {"message": "sync " + fn, "content": base64.b64encode(raw.encode("utf-8")).decode("utf-8")}
     if sha:
         payload["sha"] = sha
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="PUT", headers={"Authorization": "token " + GH_TOKEN, "Content-Type": "application/json"})
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="PUT", headers={"Authorization": "Bearer " + GH_TOKEN, "Content-Type": "application/json"})
     try:
         urllib.request.urlopen(req, timeout=6)
     except Exception:
@@ -137,7 +142,13 @@ def site_logo():
         return redirect(url_for("admin"))
     url = request.form.get("logo_url", "").strip()
     if url:
-        write_json("site_cfg.json", {"logo": url})
+        _CACHE["site_cfg.json"] = {"logo": url}
+        raw = json.dumps({"logo": url}, ensure_ascii=False, indent=2)
+        os.makedirs("data", exist_ok=True)
+        for p in ["site_cfg.json", os.path.join("data", "site_cfg.json")]:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(raw)
+        _do_push("site_cfg.json", raw)
     return redirect(url_for("admin"))
 
 @app.route("/")
