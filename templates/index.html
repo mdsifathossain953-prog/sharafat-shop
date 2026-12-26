@@ -454,5 +454,36 @@ function openSetupModal(pid){
             switchTab('package', null);
         }
     </script>
+<script>
+window.switchFundSub = function(s){
+  var a = (s === "add");
+  var dAdd = document.getElementById("fundSubAdd");
+  var dHist = document.getElementById("fundSubHist");
+  if(dAdd) dAdd.style.display = a ? "block" : "none";
+  if(dHist) dHist.style.display = a ? "none" : "block";
+  var bAdd = document.getElementById("subTabAdd");
+  var bHist = document.getElementById("subTabHist");
+  if(bAdd){ bAdd.style.background = a ? "#0f7a1c" : "transparent"; bAdd.style.color = a ? "#fff" : "#334155"; }
+  if(bHist){ bHist.style.background = !a ? "#0f7a1c" : "transparent"; bHist.style.color = !a ? "#fff" : "#334155"; }
+};
+window.setQuickAmt = function(v){
+  var i = document.getElementById("depAmt");
+  if(i){ var cur = parseInt(i.value) || 0; i.value = cur + v; }
+};
+window.setPayMethod = function(m, num, color){
+  ["bKash","Nagad","Rocket"].forEach(function(x){
+    var b = document.getElementById("mBtn-" + x);
+    if(b){ b.style.border = "1px solid #cbd5e1"; b.style.background = "#fff"; b.style.color = "#334155"; }
+  });
+  var act = document.getElementById("mBtn-" + m);
+  if(act){ act.style.border = "2px solid " + color; act.style.background = "#f8fafc"; act.style.color = color; }
+  var lbl = document.getElementById("payMethodLabel"); if(lbl) lbl.innerText = m;
+  var nTxt = document.getElementById("payNumText"); if(nTxt){ nTxt.innerText = num; nTxt.style.color = color; }
+  var cBtn = document.getElementById("payCopyBtn"); if(cBtn) cBtn.style.background = color;
+  var card = document.getElementById("payInfoCard"); if(card) card.style.borderColor = color;
+  var hIn = document.getElementById("inPayMethod"); if(hIn) hIn.value = m;
+  var tIn = document.getElementById("trxInput"); if(tIn) tIn.placeholder = m + " Transaction ID (TrxID) লিখুন";
+};
+</script>
 </body>
 </html>
