@@ -30,55 +30,13 @@
     "dl_link": ""
   },
   {
-    "id": "p229",
-    "title": "DRIP CLIENT APK MOD",
-    "cat": "NON ROOT",
-    "price": 12,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020711",
-    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
-    "dl_link": "",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "3 Hour",
-        "p": 12
-      },
-      {
-        "n": "6 Hour",
-        "p": 25
-      },
-      {
-        "n": "1 Day",
-        "p": 52
-      },
-      {
-        "n": "3 Day",
-        "p": 95
-      },
-      {
-        "n": "7 Day",
-        "p": 190
-      },
-      {
-        "n": "15 Day",
-        "p": 360
-      },
-      {
-        "n": "30 Day",
-        "p": 540
-      }
-    ]
-  },
-  {
     "id": "br",
     "title": "BR MODS - ROOT",
     "cat": "ROOT",
     "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706",
     "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
@@ -98,7 +56,8 @@
         "n": "30 Days",
         "p": 350
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "dolphin",
