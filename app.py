@@ -81,9 +81,12 @@ def _bg_push(fn, raw):
 def write_json(fn, data):
     _CACHE[fn] = data
     raw = json.dumps(data, ensure_ascii=False, indent=2)
-    with open(fn, "w", encoding="utf-8") as f:
-        f.write(raw)
-    threading.Thread(target=_bg_push, args=(fn, raw), daemon=True).start()
+    os.makedirs("data", exist_ok=True)
+    for p in [fn, os.path.join("data", fn)]:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(raw)
+    with _GH_LOCK:
+        _do_push(fn, raw)
 
 def get_panels():
     p = read_json("panels.json", None)
