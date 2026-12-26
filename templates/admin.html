@@ -1,177 +1,35 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-    <link rel="manifest" href="/static/manifest.json">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin App - Sharafat Shop</title>
-    <style>
-        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
-        body { background: #0f172a; color: #f8fafc; padding: 12px; padding-bottom: 40px; }
-        .header { background: #16a34a; padding: 14px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 12px; }
-        .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
-        .tab-btn { padding: 10px 4px; border: none; border-radius: 8px; background: #1e293b; color: #cbd5e1; font-weight: bold; font-size: 12px; cursor: pointer; }
-        .tab-btn.active { background: #2563eb; color: white; }
-        .sec { display: none; }
-        .sec.active { display: block; }
-        .box { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #334155; }
-        input, select { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 13px; }
-        .btn { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #16a34a; color: white; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 6px; }
-        .badge { padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: bold; }
-        .PENDING { background: #fef08a; color: #854d0e; }
-        .SUCCESS { background: #bbf7d0; color: #166534; }
-        .CLOSED { background: #fecaca; color: #991b1b; }
-        .row-3 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
-        .sm-btn { padding: 8px 2px; border: none; border-radius: 6px; font-weight: bold; font-size: 11px; color: white; cursor: pointer; width: 100%; }
-    </style>
-</head>
-<body>
-    <div class="header">🛡️ SHARAFAT ADMIN PANEL</div>
-    {% if logged_in %}
-    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
-        <a href="/admin" style="background:#2563eb; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">📦 Panel Orders</a>
-        <a href="/admin/funds" style="background:#d97706; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">💰 Add Fund Page ({{ pending_deps | default(0) }}) ➔</a>
-    </div>
-    {% endif %}
-
-    {% if not logged_in %}
-    <div class="box" style="max-width:350px; margin:40px auto; text-align:center;">
-        <h3>অ্যাডমিন লগইন</h3>
-        {% if error %}<p style="color:#f87171; font-size:13px; margin-top:6px;">{{ error }}</p>{% endif %}
-        <form method="POST">
-            <input type="password" name="password" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" required>
-            <button type="submit" class="btn">লগইন করুন</button>
-        </form>
-    </div>
-    {% else %}
-    <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('orders', this)">📦 Orders ({{ orders|length }})</button>
-        <button class="tab-btn" onclick="showTab('panels', this)">🎛️ Price/Edit</button>
-        <button class="tab-btn" onclick="showTab('add', this)">➕ Add Panel</button>
-    </div>
-
-    <div id="sec-orders" class="sec active">
-        {% for o in orders %}
-        <div class="box">
-            <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong style="color:#38bdf8;">{{ o.product }}</strong><span class="badge {{ o.status }}">{{ o.status }}</span></div>
-            <div style="font-size:12px; color:#cbd5e1; margin-bottom:6px;">Serial: <b>#{{ o.serial }}</b> | {{ o.user }} | <b>{{ o.price }}৳</b></div>
-            <form action="/admin/order_status" method="POST">
-                <input type="hidden" name="pw" value="{{ pw }}">
-                <input type="hidden" name="serial" value="{{ o.serial }}">
-                <input type="text" name="delivery_key" value="{{ o.key | default('') }}" placeholder="🔑 এখানে প্যানেলের Key / Code বসান..." style="background:#0f172a; border:1px solid #38bdf8; color:#4ade80; font-family:monospace;">
-                <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:5px; margin-top:4px;">
-                    <button type="submit" name="status" value="SUCCESS" class="sm-btn" style="background:#16a34a;">✔ Send Key</button>
-                    <button type="submit" name="status" value="PENDING" class="sm-btn" style="background:#d97706;">⏳</button>
-                    <button type="submit" name="status" value="CLOSED" class="sm-btn" style="background:#dc2626;">✖</button>
-                    <button type="submit" name="status" value="DELETE" class="sm-btn" style="background:#475569;">🗑️</button>
-                </div>
-            </form>
-        </div>
-        {% else %}<p style="text-align:center; color:#94a3b8;">কোনো অর্ডার নেই।</p>{% endfor %}
-    </div>
-
-    <div id="sec-panels" class="sec">
-        {% for p in panels %}
-        <div class="box">
-            <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:6px 10px; border-radius:8px; margin-bottom:8px; border:1px solid #334155;">
-                <span style="font-size:12px; font-weight:bold; color:#38bdf8;">Current Serial: #{{ loop.index }}</span>
-                <form action="/admin/move_panel" method="POST" style="display:flex; align-items:center; gap:6px; margin:0;">
-                    <input type="hidden" name="pw" value="{{ pw }}">
-                    <input type="hidden" name="pid" value="{{ p.id }}">
-                    <input type="number" name="pos" value="{{ loop.index }}" min="1" max="{{ panels|length }}" style="width:58px; padding:5px; margin:0; text-align:center; font-weight:bold; border-color:#38bdf8;">
-                    <button type="submit" style="background:#16a34a; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:11px; font-weight:bold; cursor:pointer;">✔ Set</button>
-                </form>
-            </div>
-            <form action="/admin/edit_panel" method="POST">
-                <input type="hidden" name="pw" value="{{ pw }}"><input type="hidden" name="pid" value="{{ p.id }}">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                    <strong style="color:#facc15;">{{ p.title }} ({{ p.cat }})</strong>
-                    <select name="status" style="width:auto; padding:5px 8px; margin:0;"><option value="BUY" {% if p.status == 'BUY' %}selected{% endif %}>BUY NOW</option><option value="MAINT" {% if p.status == 'MAINT' %}selected{% endif %}>MAINTENANCE</option></select>
-                </div>
-                <small style="color:#94a3b8; display:block; margin-top:4px;">প্যাকেজ ও দাম (প্রতি লাইনে লিখুন — যেমন: 10 Hours: 50)</small>
-                <textarea name="pkgs_text" rows="4" style="width:100%; padding:8px; margin:6px 0; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#4ade80; font-size:12px; font-family:monospace;" required>{% for pk in p.pkgs %}{{ pk.n }}: {{ pk.p }}
-{% endfor %}</textarea>
-                <small style="color:#94a3b8;">ছবির লিংক (পরিবর্তন করতে চাইলে দিন):</small>
-                <input type="text" name="img" value="{{ p.img }}" placeholder="ছবির লিংক">
-                <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; margin-top:6px;">
-                    <button type="submit" name="action" value="save" class="sm-btn" style="background:#2563eb; padding:10px;">💾 Save Changes</button>
-                    <button type="submit" name="action" value="delete" class="sm-btn" style="background:#dc2626; padding:10px;">🗑️ Delete</button>
-                </div>
-            </form>
-        </div>
-        {% endfor %}
-    </div>
-
-    <div id="sec-add" class="sec">
-        <div class="box">
-            <h3 style="margin-bottom:8px;">➕ নতুন প্যানেল যোগ করুন</h3>
-            <form action="/admin/add_panel" method="POST">
-                <input type="hidden" name="pw" value="{{ pw }}">
-                <input type="text" name="title" placeholder="প্যানেলের নাম (যেমন: VIP PANEL)" required>
-                <select name="cat"><option value="ROOT">ROOT</option><option value="NON ROOT">NON ROOT</option>
-                    <option value="IOS">IOS / IPHONE</option><option value="GLORY">Glory</option>
-                    <option value="PC">PC</option></select>
-                <small style="color:#94a3b8; display:block; margin-top:6px;">সময়সীমা ও দাম লিখুন (প্রতি লাইনে একটি করে):</small>
-                <textarea name="pkgs_text" rows="4" style="width:100%; padding:8px; margin:6px 0; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#4ade80; font-size:12px; font-family:monospace;" required>1 Hour: 20
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Panel - Sharafat Shop</title><link rel="manifest" href="/static/manifest.json"><style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+body { background: #0f172a; color: #f8fafc; padding: 12px; padding-bottom: 50px; }
+.header { background: #16a34a; padding: 14px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 12px; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+.tab-btn { padding: 10px 2px; border: none; border-radius: 8px; background: #1e293b; color: #cbd5e1; font-weight: bold; font-size: 11px; cursor: pointer; }
+.tab-btn.active { background: #2563eb; color: white; }
+.sec { display: none; }
+.sec.active { display: block; }
+.box { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #334155; }
+input, select, textarea { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 13px; }
+.btn { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #16a34a; color: white; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 6px; }
+.badge { padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: bold; }
+.PENDING { background: #fef08a; color: #854d0e; }
+.SUCCESS { background: #bbf7d0; color: #166534; }
+.CLOSED { background: #fecaca; color: #991b1b; }
+.sm-btn { padding: 8px 4px; border: none; border-radius: 6px; font-weight: bold; font-size: 11px; color: white; cursor: pointer; width: 100%; }
+</style></head><body><div class="header">🛡️ SHARAFAT ADMIN PANEL</div>{% if not logged_in %}<div class="box" style="max-width:350px; margin:40px auto; text-align:center;"><h3>অ্যাডমিন লগইন</h3>{% if error %}<p style="color:#f87171; font-size:13px; margin-top:6px;">{{ error }}</p>{% endif %}<form method="POST"><input type="password" name="password" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" required><button type="submit" class="btn">লগইন করুন</button></form></div>{% else %}<div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;"><a href="/admin" style="background:#16a34a; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">🔄 Refresh Admin</a><a href="/admin/funds" style="background:#d97706; color:white; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:12px;">💰 Add Fund Page ({{ pending_deps | default(0) }}) ➔</a></div><div class="tabs"><button class="tab-btn active" onclick="showTab('orders', this)">📦 Orders ({{ orders|length }})</button><button class="tab-btn" onclick="showTab('users', this)">👥 Users ({{ users|length }})</button><button class="tab-btn" onclick="showTab('panels', this)">🎛️ Price</button><button class="tab-btn" onclick="showTab('add', this)">➕ Add</button></div><div id="sec-orders" class="sec active">{% for o in orders %}<div class="box"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong style="color:#38bdf8;">{{ o.product }}</strong><span class="badge {{ o.status }}">{{ o.status }}</span></div><div style="font-size:12px; color:#cbd5e1; margin-bottom:6px;">Serial: <b>#{{ o.serial }}</b> | {{ o.user }} | <b>{{ o.price }}৳</b></div><form action="/admin/order_status" method="POST"><input type="hidden" name="pw" value="{{ pw }}"><input type="hidden" name="serial" value="{{ o.serial }}"><input type="text" name="delivery_key" value="{{ o.key | default('') }}" placeholder="🔑 এখানে প্যানেলের Key বসান..." style="border:1px solid #38bdf8; color:#4ade80; font-family:monospace;"><div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:5px; margin-top:4px;"><button type="submit" name="status" value="SUCCESS" class="sm-btn" style="background:#16a34a;">✔ Send Key</button><button type="submit" name="status" value="PENDING" class="sm-btn" style="background:#d97706;">⏳</button><button type="submit" name="status" value="CLOSED" class="sm-btn" style="background:#dc2626;">✖</button><button type="submit" name="status" value="DELETE" class="sm-btn" style="background:#475569;">🗑️</button></div></form></div>{% else %}<p style="text-align:center; color:#94a3b8;">কোনো অর্ডার নেই।</p>{% endfor %}</div><div id="sec-users" class="sec"><div class="box"><input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="🔍 নাম বা মোবাইল নম্বর লিখে সার্চ করুন..." style="border-color:#38bdf8; margin:0;"></div>{% for ph, u in users.items() %}<div class="box user-card" data-search="{{ u.name | lower }} {{ ph }}"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="color:#38bdf8; font-size:15px;">👤 {{ u.name }}</strong>{% if u.banned %}<span class="badge CLOSED">🚫 BANNED</span>{% else %}<span class="badge SUCCESS">✔ ACTIVE</span>{% endif %}</div><div style="font-size:12px; color:#cbd5e1; line-height:1.6; margin-bottom:8px;">Phone: <b>{{ ph }}</b> | Gmail: <b>{{ u.gmail | default('N/A') }}</b><br>Balance: <b style="color:#4ade80; font-size:14px;">{{ u.balance }}৳</b> | Spent: <b>{{ u.spent | default(0) }}৳</b></div><form action="/admin/user_action" method="POST" style="display:flex; gap:6px; align-items:center;"><input type="hidden" name="pw" value="{{ pw }}"><input type="hidden" name="phone" value="{{ ph }}"><input type="number" name="balance" value="{{ u.balance }}" style="margin:0; padding:8px; width:95px;" required><button type="submit" name="act" value="save_bal" class="sm-btn" style="background:#2563eb; padding:9px;">💾 Set Tk</button>{% if u.banned %}<button type="submit" name="act" value="unban" class="sm-btn" style="background:#16a34a; padding:9px;">🔓 Unban</button>{% else %}<button type="submit" name="act" value="ban" class="sm-btn" style="background:#dc2626; padding:9px;">🚫 Ban</button>{% endif %}</form></div>{% else %}<p style="text-align:center; color:#94a3b8;">কোনো ইউজার নেই।</p>{% endfor %}</div><div id="sec-panels" class="sec">{% for p in panels %}<div class="box"><div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:6px 10px; border-radius:8px; margin-bottom:8px; border:1px solid #334155;"><span style="font-size:12px; font-weight:bold; color:#38bdf8;">Serial: #{{ loop.index }}</span><form action="/admin/move_panel" method="POST" style="display:flex; align-items:center; gap:6px; margin:0;"><input type="hidden" name="pw" value="{{ pw }}"><input type="hidden" name="pid" value="{{ p.id }}"><input type="number" name="pos" value="{{ loop.index }}" min="1" max="{{ panels|length }}" style="width:58px; padding:5px; margin:0; text-align:center; font-weight:bold;"><button type="submit" style="background:#16a34a; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:11px; font-weight:bold;">✔ Set</button></form></div><form action="/admin/edit_panel" method="POST"><input type="hidden" name="pw" value="{{ pw }}"><input type="hidden" name="pid" value="{{ p.id }}"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="color:#facc15;">{{ p.title }} ({{ p.cat }})</strong><select name="status" style="width:auto; padding:5px 8px; margin:0;"><option value="BUY" {% if p.status == 'BUY' %}selected{% endif %}>BUY NOW</option><option value="MAINT" {% if p.status == 'MAINT' %}selected{% endif %}>MAINTENANCE</option></select></div><input type="text" name="img" value="{{ p.img }}" placeholder="ছবির লিংক"><div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; margin-top:6px;"><button type="submit" name="action" value="save" class="sm-btn" style="background:#2563eb; padding:10px;">💾 Save</button><button type="submit" name="action" value="delete" class="sm-btn" style="background:#dc2626; padding:10px;">🗑️ Del</button></div></form></div>{% endfor %}</div><div id="sec-add" class="sec"><div class="box"><h3 style="margin-bottom:8px;">➕ নতুন প্যানেল যোগ করুন</h3><form action="/admin/add_panel" method="POST"><input type="hidden" name="pw" value="{{ pw }}"><input type="text" name="title" placeholder="প্যানেলের নাম (যেমন: VIP PANEL)" required><select name="cat"><option value="ROOT">ROOT</option><option value="NON ROOT">NON ROOT</option><option value="IOS">IOS / IPHONE</option><option value="GLORY">Glory</option><option value="PC">PC</option></select><textarea name="pkgs_text" rows="4" style="color:#4ade80; font-family:monospace;" required>1 Hour: 20
 3 Hours: 40
 10 Hours: 80
-10 Days: 300</textarea>
-                <input type="text" name="img" placeholder="ছবির লিংক (ঐচ্ছিক)">
-                <button type="submit" class="btn">পাবলিশ করুন</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="sec-users" class="sec">
-        <div class="box">
-            <input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="🔍 নাম বা মোবাইল নম্বর লিখে সার্চ করুন..." style="border-color:#38bdf8; margin:0;">
-        </div>
-        {% for ph, u in users.items() %}
-        <div class="box user-card" data-search="{{ u.name | lower }} {{ ph }}">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <strong style="color:#38bdf8; font-size:15px;">👤 {{ u.name }}</strong>
-                {% if u.banned %}
-                <span class="badge CLOSED">🚫 BANNED</span>
-                {% else %}
-                <span class="badge SUCCESS">✔ ACTIVE</span>
-                {% endif %}
-            </div>
-            <div style="font-size:12px; color:#cbd5e1; line-height:1.6; margin-bottom:8px;">
-                Phone: <b>{{ ph }}</b> | Gmail: <b>{{ u.gmail | default('N/A') }}</b><br>
-                Balance: <b style="color:#4ade80; font-size:14px;">{{ u.balance }}৳</b> | Spent: <b>{{ u.spent | default(0) }}৳</b>
-            </div>
-            <form action="/admin/user_action" method="POST" style="display:flex; gap:6px; align-items:center;">
-                <input type="hidden" name="pw" value="{{ pw }}">
-                <input type="hidden" name="phone" value="{{ ph }}">
-                <input type="number" name="balance" value="{{ u.balance }}" style="margin:0; padding:8px; width:100px;" required>
-                <button type="submit" name="act" value="save_bal" class="sm-btn" style="background:#2563eb; padding:9px;">💾 Set Tk</button>
-                {% if u.banned %}
-                <button type="submit" name="act" value="unban" class="sm-btn" style="background:#16a34a; padding:9px;">🔓 Unban</button>
-                {% else %}
-                <button type="submit" name="act" value="ban" class="sm-btn" style="background:#dc2626; padding:9px;" onclick="return confirm('এই ইউজারকে ব্যান করবেন?')">🚫 Ban</button>
-                {% endif %}
-            </form>
-        </div>
-        {% else %}
-        <p style="text-align:center; color:#94a3b8;">এখনো কোনো রেজিস্টার্ড ইউজার নেই।</p>
-        {% endfor %}
-    </div>
-
-    <script>
-        function filterUsers() {
-            let q = document.getElementById('userSearch').value.toLowerCase();
-            document.querySelectorAll('.user-card').forEach(c => {
-                c.style.display = c.getAttribute('data-search').includes(q) ? 'block' : 'none';
-            });
-        }
-
-        function showTab(id, btn) {
-            document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
-            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-            document.getElementById("sec-" + id).classList.add("active");
-            btn.classList.add("active");
-        }
-    </script>
-    {% endif %}
-</body>
-</html>
+10 Days: 300</textarea><input type="text" name="img" placeholder="ছবির লিংক (ঐচ্ছিক)"><button type="submit" class="btn">পাবলিশ করুন</button></form></div></div><script>
+function showTab(id, btn) {
+    document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("sec-" + id).classList.add("active");
+    btn.classList.add("active");
+}
+function filterUsers() {
+    let q = document.getElementById('userSearch').value.toLowerCase();
+    document.querySelectorAll('.user-card').forEach(c => {
+        c.style.display = c.getAttribute('data-search').includes(q) ? 'block' : 'none';
+    });
+}
+</script>{% endif %}</body></html>
