@@ -83,16 +83,8 @@
                     <input type="number" name="pos" value="{{ loop.index }}" min="1" max="{{ panels|length }}" style="width:58px; padding:5px; margin:0; text-align:center; font-weight:bold; border-color:#38bdf8;">
                     <button type="submit" style="background:#16a34a; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:11px; font-weight:bold; cursor:pointer;">✔ Set</button>
                 </form>
-            </div>
-            <form action="/admin/edit_panel" method="POST">
-                <input type="hidden" name="pw" value="{{ pw }}"><input type="hidden" name="pid" value="{{ p.id }}">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                    <strong style="color:#facc15;">{{ p.title }} ({{ p.cat }})</strong>
-                    <select name="status" style="width:auto; padding:5px 8px; margin:0;"><option value="BUY" {% if p.status == 'BUY' %}selected{% endif %}>BUY NOW</option><option value="MAINT" {% if p.status == 'MAINT' %}selected{% endif %}>MAINTENANCE</option></select>
-                </div>
-                <small style="color:#94a3b8; display:block; margin-top:4px;">প্যাকেজ ও দাম (প্রতি লাইনে লিখুন — যেমন: 10 Hours: 50)</small>
-                <textarea name="pkgs_text" rows="4" style="width:100%; padding:8px; margin:6px 0; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#4ade80; font-size:12px; font-family:monospace;" required>{% for pk in p.pkgs %}{{ pk.n }}: {{ pk.p }}
-{% endfor %}
+        </div>
+        {% endfor %}
     </div>
 
     <div id="sec-add" class="sec">
