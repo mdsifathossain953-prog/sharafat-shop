@@ -104,6 +104,19 @@ def parse_pkgs(raw_text, fallback_price):
                 pass
     return pkgs if pkgs else [{"n": "1 Day", "p": fallback_price}]
 
+def get_site_logo():
+    cfg = read_json("site_cfg.json", {"logo": "https://placehold.co"})
+    return cfg.get("logo", "https://placehold.co")
+
+@app.route("/admin/site_logo", methods=["POST"])
+def site_logo():
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    url = request.form.get("logo_url", "").strip()
+    if url:
+        write_json("site_cfg.json", {"logo": url})
+    return redirect(url_for("admin"))
+
 @app.route("/")
 def home():
     ref = request.args.get("ref", "").strip()
@@ -120,7 +133,7 @@ def home():
     my_orders = [o for o in all_orders if o.get("phone") == phone][::-1] if phone else []
     all_deps = read_json("deposits.json", [])
     my_deps = [d for d in all_deps if norm_phone(d.get("phone", "")) == norm_phone(phone)][::-1] if phone else []
-    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, panels=panels, panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
+    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, panels=panels, site_logo=get_site_logo(), panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
 
 @app.route("/auth", methods=["GET", "POST"])
 def auth():
@@ -209,7 +222,7 @@ def admin():
     if session.get("is_admin"):
         deps = read_json("deposits.json", [])
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
-        return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], pending_deps=pending_deps, panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+        return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], pending_deps=pending_deps, panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
     return render_template("admin.html", logged_in=False, error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])

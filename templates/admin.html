@@ -73,6 +73,15 @@
     </div>
 
     <div id="sec-panels" class="sec">
+        <div class="box" style="border-color:#16a34a;">
+            <strong style="color:#4ade80; font-size:13px; display:block; margin-bottom:6px;">🌐 ওয়েবসাইটের উপরের হেডার লোগো পরিবর্তন করুন:</strong>
+            <form action="/admin/site_logo" method="POST" style="display:flex; gap:6px; align-items:center;">
+                <input type="hidden" name="pw" value="{{ pw }}">
+                <input type="text" name="logo_url" value="{{ site_logo }}" placeholder="ImgBB Direct Logo Link দিন..." style="margin:0; padding:8px;" required>
+                <button type="submit" style="background:#16a34a; color:white; border:none; padding:9px 14px; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer; white-space:nowrap;">✔ Save Logo</button>
+            </form>
+        </div>
+
         {% for p in panels %}
         <div class="box">
             <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:6px 10px; border-radius:8px; margin-bottom:8px; border:1px solid #334155;">
