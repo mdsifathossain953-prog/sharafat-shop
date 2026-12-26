@@ -305,7 +305,7 @@ def spin_wheel():
     spins = int(user.get("spins", 0))
     if spins <= 0:
         return {"ok": False, "err": "কোনো Free Spin নেই! প্রতি ২০০৳ Add Fund করলে ১টি স্পিন পাবেন।"}
-    prizes = get_spin_prizes() [10, 20, 40, 80, 160, 320]
+    prizes = get_spin_prizes()
     weights = [45, 25, 15, 8, 5, 2]
     won = random.choices(prizes, weights=weights, k=1)[0]
     idx = prizes.index(won)
