@@ -3,7 +3,7 @@ from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
-app.secret_key = "sharafat_super_secret_key"
+app.secret_key = "sharafat_secret_key"
 ADMIN_PASS = "sharafat123"
 
 DEFAULT_PANELS = [
@@ -42,18 +42,17 @@ def home():
     user = users.get(phone) if phone else None
     all_orders = read_json("orders.json", [])
     my_orders = [o for o in all_orders if o.get("phone") == phone][::-1] if phone else []
-    msg = request.args.get("msg", "")
-    err = request.args.get("err", "")
-    return render_template("index.html", user=user, orders=my_orders, panels=panels, panels_json=json.dumps(panels), msg=msg, err=err)
+    return render_template("index.html", user=user, orders=my_orders, panels=panels, panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
 
-@app.route("/auth", methods=["POST"])
+@app.route("/auth", methods=["GET", "POST"])
 def auth():
+    if request.method == "GET":
+        return redirect(url_for("home"))
     action = request.form.get("action")
     phone = request.form.get("phone", "").strip()
     password = request.form.get("password", "").strip()
     name = request.form.get("name", "User").strip()
     users = read_json("users.json", {})
-
     if action == "register":
         if phone in users:
             return redirect(url_for("home", err="এই নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা আছে! লগইন করুন।"))
@@ -61,12 +60,11 @@ def auth():
         write_json("users.json", users)
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ অ্যাকাউন্ট তৈরি সফল হয়েছে! এখন Add Fund করুন।"))
-    else:
-        u = users.get(phone)
-        if u and u["password"] == password:
-            session["user_phone"] = phone
-            return redirect(url_for("home", msg="✅ লগইন সফল হয়েছে!"))
-        return redirect(url_for("home", err="❌ ভুল মোবাইল নম্বর বা পাসওয়ার্ড!"))
+    u = users.get(phone)
+    if u and u["password"] == password:
+        session["user_phone"] = phone
+        return redirect(url_for("home", msg="✅ লগইন সফল হয়েছে!"))
+    return redirect(url_for("home", err="❌ ভুল মোবাইল নম্বর বা পাসওয়ার্ড!"))
 
 @app.route("/logout")
 def logout():
@@ -78,17 +76,8 @@ def deposit():
     phone = session.get("user_phone")
     if not phone:
         return redirect(url_for("home", err="❌ টাকা যোগ করতে আগে Account ট্যাব থেকে লগইন করুন!"))
-    amt = int(request.form.get("amount", 0))
-    trxid = request.form.get("trxid", "").strip()
     deps = read_json("deposits.json", [])
-    deps.append({
-        "id": str(random.randint(10000, 99999)),
-        "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"),
-        "phone": phone,
-        "amount": amt,
-        "trxid": trxid,
-        "status": "PENDING"
-    })
+    deps.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "amount": int(request.form.get("amount", 0)), "trxid": request.form.get("trxid", "").strip(), "status": "PENDING"})
     write_json("deposits.json", deps)
     return redirect(url_for("home", msg="✅ Add Fund রিকোয়েস্ট জমা হয়েছে! অ্যাডমিন অ্যাপ্রুভ করলেই ব্যালেন্স যোগ হবে।"))
 
@@ -100,26 +89,13 @@ def order():
     users = read_json("users.json", {})
     user = users.get(phone)
     price = int(request.form.get("price", 0))
-    product = request.form.get("product")
-
     if user["balance"] < price:
         return redirect(url_for("home", err=f"❌ পর্যাপ্ত ব্যালেন্স নেই! প্রয়োজন {price}৳, আপনার আছে {user['balance']}৳। আগে Add Fund করুন।"))
-
     user["balance"] -= price
     user["spent"] = user.get("spent", 0) + price
     write_json("users.json", users)
-
     orders = read_json("orders.json", [])
-    orders.append({
-        "serial": str(random.randint(10000, 99999)),
-        "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"),
-        "product": product,
-        "price": price,
-        "phone": phone,
-        "user": f"{user['name']} ({phone})",
-        "trxid": "WALLET_PAID",
-        "status": "PENDING"
-    })
+    orders.append({"serial": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": "WALLET_PAID", "status": "PENDING"})
     write_json("orders.json", orders)
     return redirect(url_for("home", msg="✅ ওয়ালেট থেকে পেমেন্ট সফল! My Key ট্যাবে স্ট্যাটাস দেখুন।"))
 
@@ -135,16 +111,13 @@ def admin():
 @app.route("/admin/deposit_action", methods=["POST"])
 def deposit_action():
     if request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
-    did = request.form.get("did")
-    act = request.form.get("act")
-    deps = read_json("deposits.json", [])
-    users = read_json("users.json", {})
+    did, act = request.form.get("did"), request.form.get("act")
+    deps, users = read_json("deposits.json", []), read_json("users.json", {})
     for d in deps:
         if d["id"] == did and d["status"] == "PENDING":
             if act == "APPROVE":
                 d["status"] = "APPROVED"
-                if d["phone"] in users:
-                    users[d["phone"]]["balance"] += int(d["amount"])
+                if d["phone"] in users: users[d["phone"]]["balance"] += int(d["amount"])
             else:
                 d["status"] = "REJECTED"
     write_json("deposits.json", deps)
@@ -159,8 +132,7 @@ def order_status():
         orders = [o for o in orders if o["serial"] != request.form.get("serial")]
     else:
         for o in orders:
-            if o["serial"] == request.form.get("serial"):
-                o["status"] = request.form.get("status")
+            if o["serial"] == request.form.get("serial"): o["status"] = request.form.get("status")
     write_json("orders.json", orders)
     return render_template("admin.html", logged_in=True, orders=orders[::-1], deposits=read_json("deposits.json", [])[::-1], panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
 
@@ -171,17 +143,14 @@ def add_panel():
     title = request.form.get("title")
     p1 = int(request.form.get("p1", 50))
     img = request.form.get("img").strip() or f"https://placehold.co{title.replace(' ', '+')}"
-    panels.append({
-        "id": "p" + str(random.randint(100, 999)),
-        "title": title, "cat": request.form.get("cat"), "price": p1, "disc": "", "status": "BUY",
-        "img": img, "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।", "apk": True,
-        "pkgs": [{"n": "1 Day", "p": p1}, {"n": "7 Days", "p": int(request.form.get("p7", 200))}, {"n": "30 Days", "p": int(request.form.get("p30", 500))}]
-    })
+    panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": p1, "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।", "apk": True, "pkgs": [{"n": "1 Day", "p": p1}, {"n": "7 Days", "p": int(request.form.get("p7", 200))}, {"n": "30 Days", "p": int(request.form.get("p30", 500))}]})
     write_json("panels.json", panels)
     return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
+
 @app.route("/admin/edit_panel", methods=["POST"])
 def edit_panel():
-    if request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
+    if request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
     panels = get_panels()
     pid = request.form.get("pid")
     if request.form.get("action") == "delete":
@@ -192,7 +161,8 @@ def edit_panel():
             if p["id"] == pid:
                 p["price"] = new_p
                 p["status"] = request.form.get("status")
-                if p["pkgs"]: p["pkgs"][0]["p"] = new_p
+                if p["pkgs"]:
+                    p["pkgs"][0]["p"] = new_p
     write_json("panels.json", panels)
     return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
 
