@@ -136,7 +136,7 @@
                         <span style="font-size:24px; font-weight:900; color:#16a34a;">৳</span>
                         <input type="number" id="depAmt" name="amount" value="100" min="10" max="50000" required style="border:none; background:transparent; font-size:24px; font-weight:900; color:#0f172a; margin:0; padding:0; width:100%; outline:none;">
                     </div>
-                    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;">
+                    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px;">
                         <button type="button" onclick="setQuickAmt(100)" style="background:#fff; border:1.5px solid #e2e8f0; border-radius:10px; padding:11px 4px; font-weight:bold; font-size:13px;">+৳100</button>
                         <button type="button" onclick="setQuickAmt(200)" style="background:#fff; border:1.5px solid #e2e8f0; border-radius:10px; padding:11px 4px; font-weight:bold; font-size:13px;">+৳200</button>
                         <button type="button" onclick="setQuickAmt(500)" style="position:relative; background:#fff; border:1.5px solid #e2e8f0; border-radius:10px; padding:11px 4px; font-weight:bold; font-size:13px;"><span style="position:absolute; top:-8px; right:4px; background:#ef4444; color:#fff; font-size:9px; padding:2px 5px; border-radius:8px;">+10%</span>+৳500</button>
@@ -144,22 +144,38 @@
                         <button type="button" onclick="setQuickAmt(2000)" style="position:relative; background:#fff; border:1.5px solid #e2e8f0; border-radius:10px; padding:11px 4px; font-weight:bold; font-size:13px;"><span style="position:absolute; top:-8px; right:4px; background:#ef4444; color:#fff; font-size:9px; padding:2px 5px; border-radius:8px;">+20%</span>+৳2,000</button>
                         <button type="button" onclick="setQuickAmt(5000)" style="position:relative; background:#fff; border:1.5px solid #e2e8f0; border-radius:10px; padding:11px 4px; font-weight:bold; font-size:13px;"><span style="position:absolute; top:-8px; right:4px; background:#ef4444; color:#fff; font-size:9px; padding:2px 5px; border-radius:8px;">+30%</span>+৳5,000</button>
                     </div>
-                    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;">
-                        <button type="button" id="mBtn-bKash" onclick="setPayMethod('bKash','01710084547','#e2136e')" style="padding:10px 4px; border-radius:10px; border:2px solid #e2136e; background:#fdf2f8; color:#e2136e; font-weight:bold; font-size:12px;">✔ bKash</button>
-                        <button type="button" id="mBtn-Nagad" onclick="setPayMethod('Nagad','01710084547','#f97316')" style="padding:10px 4px; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-weight:bold; font-size:12px;">Nagad</button>
-                        <button type="button" id="mBtn-Rocket" onclick="setPayMethod('Rocket','01605304467','#8b5cf6')" style="padding:10px 4px; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-weight:bold; font-size:12px;">Rocket</button>
+                    <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px; padding-top:10px; border-top:1px solid #f1f5f9;">
+                        <div style="width:38px; height:38px; border-radius:10px; background:#e0e7ff; color:#2563eb; display:flex; align-items:center; justify-content:center; font-size:18px;">💳</div>
+                        <div><strong style="font-size:15px; color:#0f172a; display:block;">Select Payment Method</strong><small style="color:#64748b; font-size:11px;">যে মাধ্যমে টাকা পাঠাতে চান সেটা নির্বাচন করুন</small></div>
                     </div>
-                    <div id="payInfoCard" class="bkash-card" style="margin-bottom:10px;">
-                        <p style="font-size:12px;">নিচের <b id="payMethodLabel">bKash</b> নম্বরে <b>Send Money</b> করুন:</p>
-                        <strong id="payNumText" style="color:#e2136e; font-size:18px;">01710084547</strong>
-                        <button type="button" id="payCopyBtn" onclick="navigator.clipboard.writeText(document.getElementById('payNumText').innerText); alert('নম্বর কপি হয়েছে!')" style="background:#e2136e; color:white; border:none; padding:4px 10px; border-radius:6px; margin-left:6px; font-weight:bold;">Copy</button>
+                    <div style="border:2px solid #16a34a; background:#f0fdf4; border-radius:14px; padding:14px; margin-bottom:12px; position:relative;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                <span style="background:#e2136e; color:#fff; font-size:10px; font-weight:bold; padding:3px 7px; border-radius:6px;">bKash</span>
+                                <span style="background:#f97316; color:#fff; font-size:10px; font-weight:bold; padding:3px 7px; border-radius:6px;">Nagad</span>
+                                <span style="background:#8b5cf6; color:#fff; font-size:10px; font-weight:bold; padding:3px 7px; border-radius:6px;">Rocket</span>
+                            </div>
+                            <span style="width:24px; height:24px; border-radius:50%; background:#16a34a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:bold;">✔</span>
+                        </div>
+                        <strong style="font-size:15px; color:#0f172a; display:block; margin-bottom:2px;">bKash / Nagad / Rocket</strong>
+                        <small style="color:#64748b; font-size:12px; display:block; margin-bottom:10px;">Manual Payment Verification</small>
+                        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;">
+                            <button type="button" id="mBtn-bKash" onclick="setPayMethod('bKash','01710084547','#e2136e')" style="padding:8px 4px; border-radius:8px; border:2px solid #e2136e; background:#fff; color:#e2136e; font-weight:bold; font-size:11px; cursor:pointer;">bKash</button>
+                            <button type="button" id="mBtn-Nagad" onclick="setPayMethod('Nagad','01710084547','#f97316')" style="padding:8px 4px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:bold; font-size:11px; cursor:pointer;">Nagad</button>
+                            <button type="button" id="mBtn-Rocket" onclick="setPayMethod('Rocket','01605304467','#8b5cf6')" style="padding:8px 4px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:bold; font-size:11px; cursor:pointer;">Rocket</button>
+                        </div>
+                        <div id="payInfoCard" style="background:#fff; border:1px dashed #16a34a; border-radius:10px; padding:10px; text-align:center;">
+                            <p style="font-size:11px; color:#475569; margin-bottom:4px;">নিচের <b id="payMethodLabel">bKash</b> নম্বরে <b>Send Money</b> করুন:</p>
+                            <strong id="payNumText" style="color:#e2136e; font-size:18px;">01710084547</strong>
+                            <button type="button" id="payCopyBtn" onclick="navigator.clipboard.writeText(document.getElementById('payNumText').innerText); alert('নম্বর কপি হয়েছে!')" style="background:#e2136e; color:white; border:none; padding:4px 10px; border-radius:6px; margin-left:6px; font-weight:bold; font-size:11px; cursor:pointer;">Copy</button>
+                        </div>
                     </div>
                     <input type="text" id="trxInput" name="trxid" placeholder="bKash Transaction ID (TrxID) লিখুন" required>
-                    <button type="submit" id="depSubmitBtn" class="big-btn" style="background:#0f7a1c; margin-top:4px;">✔ Submit Deposit Request</button>
+                    <button type="submit" id="depSubmitBtn" class="big-btn" style="background:#0f7a1c; margin-top:4px; border-radius:12px; padding:14px; font-size:15px;">Add Money ➔</button>
                 </form>
             </div>
         </div>
-        <div id="fundSubHist" style="display:none;">
+<div id="fundSubHist" style="display:none;">
             <div class="card-box" style="border-radius:16px; padding:16px;">
                 <strong style="font-size:15px; color:#0f172a; display:block; margin-bottom:10px;">🧾 My Deposit History</strong>
                 {% for d in deposits %}
