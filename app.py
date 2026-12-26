@@ -22,12 +22,15 @@ import os, json, base64, urllib.request
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
 GH_REPO = "mdsifathossain953-prog/sharafat-shop"
 
+def gh_url(fn):
+    s = chr(47)
+    return "https:" + s + s + "https://github.com" + s + "repos" + s + GH_REPO + s + "contents" + s + "data" + s + fn
+
 def read_json(fn, default):
     if GH_TOKEN:
-        url = "https://" + "https://github.com" + GH_REPO + "/contents/data/" + fn
-        req = urllib.request.Request(url, headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
+        req = urllib.request.Request(gh_url(fn), headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
         try:
-            with urllib.request.urlopen(req, timeout=8) as res:
+            with urllib.request.urlopen(req, timeout=10) as res:
                 info = json.loads(res.read().decode("utf-8"))
                 content = base64.b64decode(info["content"]).decode("utf-8")
                 with open(fn, "w", encoding="utf-8") as f: f.write(content)
@@ -42,11 +45,11 @@ def write_json(fn, data):
     raw = json.dumps(data, ensure_ascii=False, indent=2)
     with open(fn, "w", encoding="utf-8") as f: f.write(raw)
     if GH_TOKEN:
-        url = "https://" + "https://github.com" + GH_REPO + "/contents/data/" + fn
+        url = gh_url(fn)
         sha = None
         try:
             req = urllib.request.Request(url, headers={"Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json"})
-            with urllib.request.urlopen(req, timeout=8) as res:
+            with urllib.request.urlopen(req, timeout=10) as res:
                 sha = json.loads(res.read().decode("utf-8")).get("sha")
         except Exception:
             pass
@@ -54,7 +57,7 @@ def write_json(fn, data):
         if sha: payload["sha"] = sha
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="PUT", headers={"Authorization": "token " + GH_TOKEN, "Content-Type": "application/json"})
         try:
-            urllib.request.urlopen(req, timeout=8)
+            urllib.request.urlopen(req, timeout=10)
         except Exception:
             pass
 
@@ -96,6 +99,19 @@ def auth():
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ লগইন সফল হয়েছে!"))
     return redirect(url_for("home", err="❌ ভুল মোবাইল নম্বর বা পাসওয়ার্ড!"))
+
+@app.route("/forgot", methods=["POST"])
+def forgot():
+    phone = request.form.get("phone", "").strip()
+    name = request.form.get("name", "").strip().lower()
+    new_pass = request.form.get("new_password", "").strip()
+    users = read_json("users.json", {})
+    u = users.get(phone)
+    if u and u.get("name", "").strip().lower() == name:
+        u["password"] = new_pass
+        write_json("users.json", users)
+        return redirect(url_for("home", msg="✅ পাসওয়ার্ড পরিবর্তন সফল হয়েছে! এখন নতুন পাসওয়ার্ড দিয়ে Login করুন।"))
+    return redirect(url_for("home", err="❌ মোবাইল নম্বর অথবা অ্যাকাউন্টের নাম মেলেনি!"))
 
 @app.route("/logout")
 def logout():

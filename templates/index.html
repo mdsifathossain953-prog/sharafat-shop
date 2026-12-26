@@ -247,6 +247,18 @@
                 <input type="password" name="password" placeholder="পাসওয়ার্ড" required>
                 <button type="submit" class="big-btn">Login</button>
             </form>
+            <div style="text-align:right; margin-top:8px;">
+                <a href="javascript:void(0)" onclick="var b=document.getElementById('forgotBox'); b.style.display=(b.style.display==='none'?'block':'none');" style="font-size:12px; color:#2563eb; font-weight:bold; text-decoration:none;">🔑 Forgot Password?</a>
+            </div>
+            <div id="forgotBox" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+                <h4 style="font-size:13px; margin-bottom:6px; color:#dc2626;">পাসওয়ার্ড রিসেট করুন</h4>
+                <form action="/forgot" method="POST">
+                    <input type="tel" name="phone" placeholder="রেজিস্টার করা মোবাইল নম্বর" required>
+                    <input type="text" name="name" placeholder="অ্যাকাউন্টের নাম (Sign Up এ যা দিয়েছিলেন)" required>
+                    <input type="password" name="new_password" placeholder="নতুন পাসওয়ার্ড দিন" required>
+                    <button type="submit" class="big-btn" style="background:#d97706;">Reset Password</button>
+                </form>
+            </div>
         </div>
         <div class="card-box">
             <h3 style="margin-bottom:8px;">📝 নতুন অ্যাকাউন্ট খুলুন (Sign Up)</h3>
