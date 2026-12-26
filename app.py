@@ -144,7 +144,9 @@ def home():
     my_orders = [o for o in all_orders if o.get("phone") == phone][::-1] if phone else []
     all_deps = read_json("deposits.json", [])
     my_deps = [d for d in all_deps if norm_phone(d.get("phone", "")) == norm_phone(phone)][::-1] if phone else []
-    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, panels=panels, site_logo=get_site_logo(), panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
+    all_resets = read_json("resets.json", [])
+    my_resets = [r for r in all_resets if r.get("phone") == phone][::-1] if phone else []
+    return render_template("index.html", user=user, orders=my_orders, deposits=my_deps, resets=my_resets, panels=panels, site_logo=get_site_logo(), panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
 
 @app.route("/auth", methods=["GET", "POST"])
 def auth():
@@ -234,6 +236,37 @@ def order():
     write_json("orders.json", orders)
     return redirect(url_for("home", msg="✅ ওয়ালেট থেকে পেমেন্ট সফল! My Key দেখুন।"))
 
+@app.route("/request_reset", methods=["POST"])
+def request_reset():
+    phone = session.get("user_phone")
+    if not phone:
+        return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
+    users = read_json("users.json", {})
+    user = users.get(phone, {})
+    panel = request.form.get("panel", "").strip()
+    key_val = request.form.get("key_val", "").strip()
+    if not key_val:
+        return redirect(url_for("home", err="❌ আপনার Key-টি লিখুন!"))
+    resets = read_json("resets.json", [])
+    resets.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "user": f"{user.get('name', 'User')} ({phone})", "panel": panel, "key": key_val, "status": "PENDING"})
+    write_json("resets.json", resets)
+    return redirect(url_for("home", msg="✅ Key Reset রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন রিসেট করে অ্যাপ্রুভ করবেন।"))
+
+@app.route("/admin/reset_action", methods=["POST"])
+def reset_action():
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    rid, act = request.form.get("rid"), request.form.get("act")
+    resets = read_json("resets.json", [])
+    if act == "DELETE":
+        resets = [r for r in resets if str(r.get("id")) != str(rid)]
+    else:
+        for r in resets:
+            if str(r.get("id")) == str(rid):
+                r["status"] = act
+    write_json("resets.json", resets)
+    return redirect(url_for("admin"))
+
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
     err = None
@@ -246,7 +279,7 @@ def admin():
     if session.get("is_admin"):
         deps = read_json("deposits.json", [])
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
-        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, resets=read_json("resets.json", [])[::-1], panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
     return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])
