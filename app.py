@@ -215,12 +215,21 @@ def order():
     users = read_json("users.json", {})
     user = users.get(phone)
     price = int(request.form.get("price", 0))
+    pay_mode = request.form.get("pay_mode", "wallet")
+    orders = read_json("orders.json", [])
+    if pay_mode == "direct":
+        method = request.form.get("method", "bKash").strip()
+        trxid = request.form.get("trxid", "").strip()
+        if not trxid:
+            return redirect(url_for("home", err="❌ Transaction ID (TrxID) লিখুন!"))
+        orders.append({"serial": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": f"{method}: {trxid}", "status": "PENDING"})
+        write_json("orders.json", orders)
+        return redirect(url_for("home", msg="✅ সরাসরি পেমেন্ট অর্ডার জমা হয়েছে! অ্যাডমিন চেক করে Key পাঠিয়ে দেবেন।"))
     if user["balance"] < price:
         return redirect(url_for("home", err=f"❌ পর্যাপ্ত ব্যালেন্স নেই! প্রয়োজন {price}৳, আছে {user['balance']}৳।"))
     user["balance"] -= price
     user["spent"] = user.get("spent", 0) + price
     write_json("users.json", users)
-    orders = read_json("orders.json", [])
     orders.append({"serial": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": "WALLET_PAID", "status": "PENDING"})
     write_json("orders.json", orders)
     return redirect(url_for("home", msg="✅ ওয়ালেট থেকে পেমেন্ট সফল! My Key দেখুন।"))
