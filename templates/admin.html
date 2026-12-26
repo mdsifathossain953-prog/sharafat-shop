@@ -99,7 +99,8 @@
             <form action="/admin/add_panel" method="POST">
                 <input type="hidden" name="pw" value="{{ pw }}">
                 <input type="text" name="title" placeholder="প্যানেলের নাম (যেমন: VIP PANEL)" required>
-                <select name="cat"><option value="ROOT">ROOT</option><option value="NON ROOT">NON ROOT</option><option value="COUPON">COUPON</option></select>
+                <select name="cat"><option value="ROOT">ROOT</option><option value="NON ROOT">NON ROOT</option>
+                    <option value="IOS">IOS / IPHONE</option><option value="COUPON">COUPON</option></select>
                 <small style="color:#94a3b8; display:block; margin-top:6px;">সময়সীমা ও দাম লিখুন (প্রতি লাইনে একটি করে):</small>
                 <textarea name="pkgs_text" rows="4" style="width:100%; padding:8px; margin:6px 0; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#4ade80; font-size:12px; font-family:monospace;" required>1 Hour: 20
 3 Hours: 40

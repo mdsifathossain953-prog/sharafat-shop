@@ -240,7 +240,7 @@ def add_panel():
     img = request.form.get("img", "").strip() or f"https://placehold.co{title.replace(' ', '+')}"
     panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": first_p, "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।", "apk": True, "pkgs": pkgs})
     write_json("panels.json", panels)
-    return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
+    return redirect(url_for("admin"))
 
 @app.route("/admin/edit_panel", methods=["POST"])
 def edit_panel():
@@ -262,7 +262,7 @@ def edit_panel():
                 if new_img:
                     p["img"] = new_img
     write_json("panels.json", panels)
-    return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
+    return redirect(url_for("admin"))
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=80)
