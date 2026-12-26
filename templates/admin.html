@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin App - Sharafat Shop</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; }
+        body { background: #0f172a; color: #f8fafc; padding: 14px; }
+        .header { background: #16a34a; padding: 14px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 17px; margin-bottom: 14px; }
+        .login-box { background: #1e293b; padding: 20px; border-radius: 14px; max-width: 360px; margin: 40px auto; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 12px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 15px; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #16a34a; color: white; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .order-card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid #334155; }
+        .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+        .PENDING { background: #fef08a; color: #854d0e; }
+        .SUCCESS { background: #bbf7d0; color: #166534; }
+        .CLOSED { background: #fecaca; color: #991b1b; }
+        .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+        .act-btn { padding: 8px 4px; border: none; border-radius: 6px; font-weight: bold; font-size: 11px; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">🛡️ SHARAFAT ADMIN PANEL</div>
+
+    {% if not logged_in %}
+    <div class="login-box">
+        <h3>অ্যাডমিন লগইন</h3>
+        {% if error %}<p style="color:#f87171; font-size:13px; margin-top:8px;">{{ error }}</p>{% endif %}
+        <form method="POST">
+            <input type="password" name="password" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" required>
+            <button type="submit" class="btn">লগইন করুন</button>
+        </form>
+    </div>
+    {% else %}
+        {% if orders %}
+            {% for o in orders %}
+            <div class="order-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <strong style="color:#38bdf8;">{{ o.product }}</strong>
+                    <span class="badge {{ o.status }}">{{ o.status }}</span>
+                </div>
+                <div style="font-size:12px; color:#cbd5e1; line-height:1.6;">
+                    Serial: <b>#{{ o.serial }}</b> | Date: {{ o.time }}<br>
+                    Customer: <b>{{ o.user }}</b><br>
+                    Amount: <b style="color:#4ade80;">{{ o.price }}৳</b> | TrxID: <b style="color:#facc15;">{{ o.trxid }}</b>
+                </div>
+                <div class="action-row">
+                    <form action="/admin/update" method="POST">
+                        <input type="hidden" name="pw" value="{{ pw }}">
+                        <input type="hidden" name="serial" value="{{ o.serial }}">
+                        <input type="hidden" name="status" value="SUCCESS">
+                        <button type="submit" class="act-btn" style="background:#16a34a;">✔ SUCCESS</button>
+                    </form>
+                    <form action="/admin/update" method="POST">
+                        <input type="hidden" name="pw" value="{{ pw }}">
+                        <input type="hidden" name="serial" value="{{ o.serial }}">
+                        <input type="hidden" name="status" value="PENDING">
+                        <button type="submit" class="act-btn" style="background:#d97706;">⏳ PENDING</button>
+                    </form>
+                    <form action="/admin/update" method="POST">
+                        <input type="hidden" name="pw" value="{{ pw }}">
+                        <input type="hidden" name="serial" value="{{ o.serial }}">
+                        <input type="hidden" name="status" value="CLOSED">
+                        <button type="submit" class="act-btn" style="background:#dc2626;">✖ CLOSED</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center; color:#94a3b8; margin-top:30px;">এখনো কোনো অর্ডার আসেনি।</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
