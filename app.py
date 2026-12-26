@@ -252,10 +252,23 @@ def request_reset():
     write_json("resets.json", resets)
     return redirect(url_for("home", msg="✅ Key Reset রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন রিসেট করে অ্যাপ্রুভ করবেন।"))
 
+@app.route("/admin/resets", methods=["GET", "POST"])
+def admin_resets():
+    err = None
+    if request.method == "POST" and "password" in request.form:
+        if request.form.get("password") == ADMIN_PASS:
+            session.permanent = True
+            session["is_admin"] = True
+            return redirect(url_for("admin_resets"))
+        err = "Wrong Password!"
+    if not session.get("is_admin"):
+        return render_template("admin_resets.html", logged_in=False, site_logo=get_site_logo(), error=err)
+    return render_template("admin_resets.html", logged_in=True, resets=read_json("resets.json", [])[::-1], site_logo=get_site_logo(), pw=ADMIN_PASS)
+
 @app.route("/admin/reset_action", methods=["POST"])
 def reset_action():
     if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
-        return redirect(url_for("admin"))
+        return redirect(url_for("admin_resets"))
     rid, act = request.form.get("rid"), request.form.get("act")
     resets = read_json("resets.json", [])
     if act == "DELETE":
@@ -279,7 +292,9 @@ def admin():
     if session.get("is_admin"):
         deps = read_json("deposits.json", [])
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
-        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, resets=read_json("resets.json", [])[::-1], panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+        all_resets = read_json("resets.json", [])
+        pending_resets = sum(1 for r in all_resets if r.get("status") == "PENDING")
+        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, pending_resets=pending_resets, resets=read_json("resets.json", [])[::-1], panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
     return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])
