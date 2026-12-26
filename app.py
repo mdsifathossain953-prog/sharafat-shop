@@ -171,6 +171,8 @@ def deposit():
     phone = session.get("user_phone")
     if not phone:
         return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
+    if int(request.form.get("amount", 0)) < 10:
+        return redirect(url_for("home", err="❌ সর্বনিম্ন Add Fund ১০ টাকা (10৳)!"))
     deps = read_json("deposits.json", [])
     deps.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "method": request.form.get("method", "bKash").strip(), "amount": int(request.form.get("amount", 0)), "trxid": request.form.get("trxid", "").strip(), "status": "PENDING"})
     write_json("deposits.json", deps)
@@ -181,6 +183,8 @@ def order():
     phone = session.get("user_phone")
     if not phone:
         return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
+    if int(request.form.get("amount", 0)) < 10:
+        return redirect(url_for("home", err="❌ সর্বনিম্ন Add Fund ১০ টাকা (10৳)!"))
     users = read_json("users.json", {})
     user = users.get(phone)
     price = int(request.form.get("price", 0))
