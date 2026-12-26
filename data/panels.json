@@ -6,7 +6,7 @@
     "price": 60,
     "disc": "-10%",
     "status": "BUY",
-    "img": "cd ~/sharafat-shop && git pull --rebase origin main python3 -c ' import os, json os.makedirs(\"data\", exist_ok=True) for fn in [\"panels.json\", \"users.json\", \"orders.json\", \"deposits.json\", \"resets.json\", \"site_cfg.json\", \"spin_cfg.json\", \"spin_winners.json\"]:     dp = os.path.join(\"data\", fn)     if os.path.exists(dp):         print(\"✅ Found in GitHub data/:\", fn)         with open(dp, \"r\", encoding=\"utf-8\") as f:             data = json.load(f)         if fn == \"panels.json\":             print(\"   -> Total panels in data/panels.json:\", len(data))         with open(fn, \"w\", encoding=\"utf-8\") as f:             json.dump(data, f, ensure_ascii=False, indent=2) '",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020691",
     "setup": "Root এবং Non-Root উভয় ফোনে চলবে।",
     "apk": true,
     "pkgs": [
