@@ -11,6 +11,7 @@ GH_TOKEN = os.environ.get("GH_TOKEN", "")
 GH_REPO = "mdsifathossain953-prog/sharafat-shop"
 _CACHE = {}
 _GH_LOCK = threading.Lock()
+GH_BRANCH = "main"
 LAST_GH_STATUS = "Ready"
 
 DEFAULT_PANELS = [
