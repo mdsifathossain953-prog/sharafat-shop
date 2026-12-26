@@ -390,8 +390,7 @@
 
     <a href="https://wa.me/Sifat2017?s=t" target="_blank" class="support-fab">🎧</a>
 
-    <div class="bottom-nav">
-        <div class="nav-item active" onclick="switchTab('home', this)"><div class="nav-icon">🏠</div><span>Home</span></div>
+    <span>Home</span></div>
         <div class="nav-item" onclick="switchTab('fund', this)"><div class="nav-icon">💳</div><span>Add Fund</span></div>
         <div class="nav-item" onclick="switchTab('reset', this)"><div class="nav-icon">🔄</div><span>Reset</span></div>
         <div class="nav-item" onclick="switchTab('mykey', this)"><div class="nav-icon">🎛️</div><span>My Key</span></div>
@@ -551,6 +550,33 @@ window.switchKeySub = function(s){
   bK.style.color = isK ? "#fff" : "#334155";
   bO.style.background = !isK ? "#0f7a1c" : "transparent";
   bO.style.color = !isK ? "#fff" : "#334155";
+};
+</script>
+<div class="bottom-nav" style="position:fixed; bottom:12px; left:12px; right:12px; max-width:456px; margin:0 auto; background:#ffffff; border-radius:40px; padding:6px 8px; display:grid; grid-template-columns:repeat(5, 1fr); align-items:center; box-shadow:0 6px 25px rgba(0,0,0,0.14); border:1px solid #e2e8f0; z-index:900;">
+  <div class="nav-item active" onclick="switchTab('home', this)" style="text-align:center; padding:6px 2px; border-radius:30px; background:#dcfce7; border:1.5px solid #86efac; color:#0f7a1c; font-weight:bold; font-size:11px; cursor:pointer;"><div style="font-size:17px;">🏠</div>Home</div>
+  <div class="nav-item" onclick="switchTab('fund', this)" style="text-align:center; padding:6px 2px; border-radius:30px; color:#475569; font-weight:bold; font-size:11px; cursor:pointer;"><div style="font-size:17px;">👛</div>Add Fund</div>
+  <div class="nav-item" onclick="switchTab('reset', this)" style="text-align:center; padding:6px 2px; border-radius:30px; color:#475569; font-weight:bold; font-size:11px; cursor:pointer;"><div style="font-size:17px;">🔄</div>Reset</div>
+  <div class="nav-item" onclick="switchTab('mykey', this)" style="text-align:center; padding:6px 2px; border-radius:30px; color:#475569; font-weight:bold; font-size:11px; cursor:pointer;"><div style="font-size:17px;">🎛️</div>My Key</div>
+  <div class="nav-item" onclick="switchTab('account', this)" style="text-align:center; padding:6px 2px; border-radius:30px; color:#475569; font-weight:bold; font-size:11px; cursor:pointer;"><div style="font-size:17px;">👤</div>Account</div>
+</div>
+<script>
+window.switchTab = function(tabId, el){
+  document.querySelectorAll(".page-section").forEach(function(p){ p.classList.remove("active"); p.style.display = "none"; });
+  var target = document.getElementById("tab-" + tabId);
+  if(target){ target.classList.add("active"); target.style.display = "block"; }
+  document.querySelectorAll(".nav-item").forEach(function(n){
+    n.classList.remove("active");
+    n.style.background = "transparent";
+    n.style.border = "none";
+    n.style.color = "#475569";
+  });
+  if(el){
+    el.classList.add("active");
+    el.style.background = "#dcfce7";
+    el.style.border = "1.5px solid #86efac";
+    el.style.color = "#0f7a1c";
+  }
+  window.scrollTo(0, 0);
 };
 </script>
 </body>
