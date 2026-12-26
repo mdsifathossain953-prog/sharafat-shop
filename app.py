@@ -280,6 +280,25 @@ def reset_action():
     write_json("resets.json", resets)
     return redirect(url_for("admin"))
 
+@app.route("/spin", methods=["POST"])
+def spin_wheel():
+    phone = session.get("user_phone")
+    if not phone:
+        return {"ok": False, "err": "আগে লগইন করুন!"}
+    users = read_json("users.json", {})
+    user = users.get(phone)
+    spins = int(user.get("spins", 0))
+    if spins <= 0:
+        return {"ok": False, "err": "কোনো Free Spin নেই! প্রতি ২০০৳ Add Fund করলে ১টি স্পিন পাবেন।"}
+    prizes = [10, 20, 40, 80, 160, 320]
+    weights = [45, 25, 15, 8, 5, 2]
+    won = random.choices(prizes, weights=weights, k=1)[0]
+    idx = prizes.index(won)
+    user["spins"] = spins - 1
+    user["balance"] = int(user.get("balance", 0)) + won
+    write_json("users.json", users)
+    return {"ok": True, "won": won, "idx": idx, "spins": user["spins"], "balance": user["balance"]}
+
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
     err = None
@@ -326,6 +345,9 @@ def deposit_action():
                     amt = int(d.get("amount", 0))
                     users[mk]["balance"] = int(users[mk].get("balance", 0)) + amt
                     users[mk]["deposited"] = int(users[mk].get("deposited", 0)) + amt
+                    earned_spins = amt // 200
+                    if earned_spins > 0:
+                        users[mk]["spins"] = int(users[mk].get("spins", 0)) + earned_spins
                     ref_p = users[mk].get("ref_by", "")
                     if ref_p:
                         rk = next((k for k, v in users.items() if v.get("ref_code") == ref_p), None) or (ref_p if ref_p in users else next((k for k in users if norm_phone(k) == norm_phone(ref_p)), None))
