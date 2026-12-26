@@ -198,19 +198,69 @@
     </div>
 
     <div id="tab-mykey" class="page-section">
-        <h3 style="margin-bottom:10px;">🎛️ My Orders & Keys</h3>
-        {% for o in orders %}
-        <div class="card-box">
-            <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>{{ o.product }}</strong><span style="background:{% if o.status == 'SUCCESS' %}#dcfce7; color:#166534{% elif o.status == 'CLOSED' %}#fee2e2; color:#991b1b{% else %}#fef3c7; color:#b45309{% endif %}; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:bold;">{{ o.status }}</span></div>
-            <div style="font-size:12px; color:#475569;">Serial: <b>#{{ o.serial }}</b> | {{ o.time }} | Paid: <b>{{ o.price }}৳</b></div>
-            {% if o.key %}
-            <div style="margin-top:8px; background:#f0fdf4; border:1.5px dashed #16a34a; padding:8px 10px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
-                <code style="font-size:13px; font-weight:bold; color:#15803d; word-break:break-all;">{{ o.key }}</code>
-                <button type="button" onclick="navigator.clipboard.writeText('{{ o.key }}'); alert('Key কপি হয়েছে!')" style="background:#16a34a; color:white; border:none; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:bold; cursor:pointer; margin-left:8px;">📋 Copy</button>
-            </div>
-            {% endif %}
+        <div style="display:grid; grid-template-columns:1fr 1fr; background:#fff; padding:5px; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,0.06); margin-bottom:12px;">
+            <button type="button" id="subTabKey" onclick="switchKeySub('key')" style="background:#0f7a1c; color:#fff; border:none; padding:11px 6px; border-radius:10px; font-weight:bold; font-size:13px; cursor:pointer;">🎛️ My Key</button>
+            <button type="button" id="subTabOrd" onclick="switchKeySub('ord')" style="background:transparent; color:#334155; border:none; padding:11px 6px; border-radius:10px; font-weight:bold; font-size:13px; cursor:pointer;">🛍️ My Orders (<span>{{ orders|length }}</span>)</button>
         </div>
-        {% else %}<div class="card-box" style="text-align:center; color:#64748b;">কোনো অর্ডার নেই।</div>{% endfor %}
+
+        <div id="keySubKey">
+            <div class="card-box" style="border-radius:14px; padding:12px 16px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px;">🧾</span><strong style="font-size:16px; color:#0f172a;">My Key</strong>
+            </div>
+            {% set key_orders = orders | selectattr("key", "defined") | list %}
+            {% for o in orders if o.key %}
+            {% set pname = o.product.split(" (")[0] %}
+            {% set pdur = o.product.split(" (")[1].replace(")", "") if " (" in o.product else "1 Days" %}
+            {% set pmatch = (panels | selectattr("title", "equalto", pname) | list) %}
+            {% set pimg = pmatch[0].img if pmatch else "https://placehold.co" %}
+            <div class="card-box" style="border-radius:16px; padding:16px; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                    <img src="{{ pimg }}" style="width:54px; height:54px; border-radius:12px; object-fit:cover; border:1px solid #e2e8f0;">
+                    <div>
+                        <strong style="font-size:15px; color:#0f172a; display:block; margin-bottom:4px;">{{ pname }}</strong>
+                        <span style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; padding:2px 10px; border-radius:12px; font-size:11px; font-weight:bold;">{{ pdur }}</span>
+                    </div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#64748b;"># Serial NO</span><b style="color:#0f172a;">{{ o.serial }}</b></div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#64748b;">📅 Date</span><b style="color:#0f172a;">{{ o.time }}</b></div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#64748b;">💵 Price</span><b style="color:#0f172a;">{{ o.price }}৳</b></div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; align-items:center; font-size:12px; margin-bottom:10px;"><span style="color:#64748b;">ℹ️ Status</span><span style="background:#dcfce7; color:#166534; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:bold;">{{ o.status }}</span></div>
+                <div style="background:#f0fdf4; border:1.5px dashed #16a34a; padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                    <code style="font-size:13px; font-weight:bold; color:#15803d; word-break:break-all;">{{ o.key }}</code>
+                    <button type="button" onclick="navigator.clipboard.writeText('{{ o.key }}'); alert('Key কপি হয়েছে!')" style="background:#16a34a; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:11px; font-weight:bold; cursor:pointer; margin-left:8px;">📋 Copy</button>
+                </div>
+            </div>
+            {% else %}
+            <div class="card-box" style="text-align:center; color:#64748b; padding:24px;">এখনো কোনো Key ডেলিভারি হয়নি।</div>
+            {% endfor %}
+        </div>
+
+        <div id="keySubOrd" style="display:none;">
+            <div class="card-box" style="border-radius:14px; padding:12px 16px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px;">🛍️</span><strong style="font-size:16px; color:#0f172a;">My Orders</strong>
+            </div>
+            {% for o in orders %}
+            {% set pname = o.product.split(" (")[0] %}
+            {% set pdur = o.product.split(" (")[1].replace(")", "") if " (" in o.product else "1 Days" %}
+            {% set pmatch = (panels | selectattr("title", "equalto", pname) | list) %}
+            {% set pimg = pmatch[0].img if pmatch else "https://placehold.co" %}
+            <div class="card-box" style="border-radius:16px; padding:16px; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                    <img src="{{ pimg }}" style="width:54px; height:54px; border-radius:12px; object-fit:cover; border:1px solid #e2e8f0;">
+                    <div>
+                        <strong style="font-size:15px; color:#0f172a; display:block; margin-bottom:4px;">{{ pname }}</strong>
+                        <span style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; padding:2px 10px; border-radius:12px; font-size:11px; font-weight:bold;">{{ pdur }}</span>
+                    </div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#64748b;"># Serial NO</span><b style="color:#0f172a;">{{ o.serial }}</b></div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#64748b;">📅 Date</span><b style="color:#0f172a;">{{ o.time }}</b></div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span style="color:#64748b;">💵 Price</span><b style="color:#0f172a;">{{ o.price }}৳</b></div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; align-items:center; font-size:12px;"><span style="color:#64748b;">ℹ️ Status</span><span style="background:{% if o.status == 'SUCCESS' %}#dcfce7; color:#166534{% elif o.status == 'CLOSED' %}#fee2e2; color:#991b1b{% else %}#f3e8ff; color:#7e22ce{% endif %}; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:bold;">{{ o.status }}</span></div>
+            </div>
+            {% else %}
+            <div class="card-box" style="text-align:center; color:#64748b; padding:24px;">কোনো অর্ডার করা হয়নি।</div>
+            {% endfor %}
+        </div>
     </div>
 
     <div id="tab-account" class="page-section">
@@ -483,6 +533,19 @@ window.setPayMethod = function(m, num, color){
   var card = document.getElementById("payInfoCard"); if(card) card.style.borderColor = color;
   var hIn = document.getElementById("inPayMethod"); if(hIn) hIn.value = m;
   var tIn = document.getElementById("trxInput"); if(tIn) tIn.placeholder = m + " Transaction ID (TrxID) লিখুন";
+};
+</script>
+<script>
+window.switchKeySub = function(s){
+  var isK = (s === "key");
+  document.getElementById("keySubKey").style.display = isK ? "block" : "none";
+  document.getElementById("keySubOrd").style.display = isK ? "none" : "block";
+  var bK = document.getElementById("subTabKey");
+  var bO = document.getElementById("subTabOrd");
+  bK.style.background = isK ? "#0f7a1c" : "transparent";
+  bK.style.color = isK ? "#fff" : "#334155";
+  bO.style.background = !isK ? "#0f7a1c" : "transparent";
+  bO.style.color = !isK ? "#fff" : "#334155";
 };
 </script>
 </body>
