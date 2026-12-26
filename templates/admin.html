@@ -92,18 +92,7 @@
                 </div>
                 <small style="color:#94a3b8; display:block; margin-top:4px;">প্যাকেজ ও দাম (প্রতি লাইনে লিখুন — যেমন: 10 Hours: 50)</small>
                 <textarea name="pkgs_text" rows="4" style="width:100%; padding:8px; margin:6px 0; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#4ade80; font-size:12px; font-family:monospace;" required>{% for pk in p.pkgs %}{{ pk.n }}: {{ pk.p }}
-{% endfor %}</textarea>
-                <small style="color:#94a3b8;">ছবির লিংক (পরিবর্তন করতে চাইলে দিন):</small>
-                <input type="text" name="img" value="{{ p.img }}" placeholder="ছবির লিংক">
-<input type="text" name="dl_link" value="{{ p.dl_link | default('') }}" placeholder="📥 MediaFire APK ডাউনলোড লিংক দিন..." style="border-color:#38bdf8;">
-<input type="text" name="setup" value="{{ p.setup | default('') }}" placeholder="📝 সেটআপ নির্দেশনা লিখুন..."
-                <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; margin-top:6px;">
-                    <button type="submit" name="action" value="save" class="sm-btn" style="background:#2563eb; padding:10px;">💾 Save Changes</button>
-                    <button type="submit" name="action" value="delete" class="sm-btn" style="background:#dc2626; padding:10px;">🗑️ Delete</button>
-                </div>
-            </form>
-        </div>
-        {% endfor %}
+{% endfor %}
     </div>
 
     <div id="sec-add" class="sec">
