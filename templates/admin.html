@@ -9,7 +9,7 @@
         * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
         body { background: #0f172a; color: #f8fafc; padding: 12px; padding-bottom: 40px; }
         .header { background: #16a34a; padding: 14px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 12px; }
-        .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+        .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
         .tab-btn { padding: 10px 4px; border: none; border-radius: 8px; background: #1e293b; color: #cbd5e1; font-weight: bold; font-size: 12px; cursor: pointer; }
         .tab-btn.active { background: #2563eb; color: white; }
         .sec { display: none; }
@@ -21,7 +21,7 @@
         .PENDING { background: #fef08a; color: #854d0e; }
         .SUCCESS { background: #bbf7d0; color: #166534; }
         .CLOSED { background: #fecaca; color: #991b1b; }
-        .row-3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+        .row-3 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
         .sm-btn { padding: 8px 2px; border: none; border-radius: 6px; font-weight: bold; font-size: 11px; color: white; cursor: pointer; width: 100%; }
     </style>
 </head>
@@ -122,7 +122,49 @@
         </div>
     </div>
 
+    <div id="sec-users" class="sec">
+        <div class="box">
+            <input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="🔍 নাম বা মোবাইল নম্বর লিখে সার্চ করুন..." style="border-color:#38bdf8; margin:0;">
+        </div>
+        {% for ph, u in users.items() %}
+        <div class="box user-card" data-search="{{ u.name | lower }} {{ ph }}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="color:#38bdf8; font-size:15px;">👤 {{ u.name }}</strong>
+                {% if u.banned %}
+                <span class="badge CLOSED">🚫 BANNED</span>
+                {% else %}
+                <span class="badge SUCCESS">✔ ACTIVE</span>
+                {% endif %}
+            </div>
+            <div style="font-size:12px; color:#cbd5e1; line-height:1.6; margin-bottom:8px;">
+                Phone: <b>{{ ph }}</b> | Gmail: <b>{{ u.gmail | default('N/A') }}</b><br>
+                Balance: <b style="color:#4ade80; font-size:14px;">{{ u.balance }}৳</b> | Spent: <b>{{ u.spent | default(0) }}৳</b>
+            </div>
+            <form action="/admin/user_action" method="POST" style="display:flex; gap:6px; align-items:center;">
+                <input type="hidden" name="pw" value="{{ pw }}">
+                <input type="hidden" name="phone" value="{{ ph }}">
+                <input type="number" name="balance" value="{{ u.balance }}" style="margin:0; padding:8px; width:100px;" required>
+                <button type="submit" name="act" value="save_bal" class="sm-btn" style="background:#2563eb; padding:9px;">💾 Set Tk</button>
+                {% if u.banned %}
+                <button type="submit" name="act" value="unban" class="sm-btn" style="background:#16a34a; padding:9px;">🔓 Unban</button>
+                {% else %}
+                <button type="submit" name="act" value="ban" class="sm-btn" style="background:#dc2626; padding:9px;" onclick="return confirm('এই ইউজারকে ব্যান করবেন?')">🚫 Ban</button>
+                {% endif %}
+            </form>
+        </div>
+        {% else %}
+        <p style="text-align:center; color:#94a3b8;">এখনো কোনো রেজিস্টার্ড ইউজার নেই।</p>
+        {% endfor %}
+    </div>
+
     <script>
+        function filterUsers() {
+            let q = document.getElementById('userSearch').value.toLowerCase();
+            document.querySelectorAll('.user-card').forEach(c => {
+                c.style.display = c.getAttribute('data-search').includes(q) ? 'block' : 'none';
+            });
+        }
+
         function showTab(id, btn) {
             document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
             document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));

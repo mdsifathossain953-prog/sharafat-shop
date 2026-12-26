@@ -98,6 +98,9 @@ def home():
     users = read_json("users.json", {})
     phone = session.get("user_phone")
     user = users.get(phone) if phone else None
+    if user and user.get("banned"):
+        session.pop("user_phone", None)
+        return redirect(url_for("home", err="🚫 আপনার অ্যাকাউন্টটি ব্যান (Ban) করা হয়েছে!"))
     all_orders = read_json("orders.json", [])
     my_orders = [o for o in all_orders if o.get("phone") == phone][::-1] if phone else []
     return render_template("index.html", user=user, orders=my_orders, panels=panels, panels_json=json.dumps(panels), msg=request.args.get("msg", ""), err=request.args.get("err", ""))
@@ -121,6 +124,8 @@ def auth():
         return redirect(url_for("home", msg="✅ অ্যাকাউন্ট তৈরি সফল হয়েছে! এখন Add Fund করুন।"))
     u = users.get(phone)
     if u and u["password"] == password:
+        if u.get("banned"):
+            return redirect(url_for("home", err="🚫 আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্যান (Ban) করা হয়েছে!"))
         session["user_phone"] = phone
         return redirect(url_for("home", msg="✅ লগইন সফল হয়েছে!"))
     return redirect(url_for("home", err="❌ ভুল মোবাইল নম্বর বা পাসওয়ার্ড!"))
@@ -229,6 +234,23 @@ def deposit_action():
     write_json("deposits.json", deps)
     write_json("users.json", users)
     return redirect(url_for("admin_funds"))
+
+@app.route("/admin/user_action", methods=["POST"])
+def user_action():
+    if request.form.get("pw") != ADMIN_PASS and not session.get("is_admin"):
+        return redirect(url_for("admin"))
+    phone = request.form.get("phone")
+    act = request.form.get("act")
+    users = read_json("users.json", {})
+    if phone in users:
+        if act == "ban":
+            users[phone]["banned"] = True
+        elif act == "unban":
+            users[phone]["banned"] = False
+        elif act == "save_bal":
+            users[phone]["balance"] = int(request.form.get("balance", 0))
+        write_json("users.json", users)
+    return redirect(url_for("admin"))
 
 @app.route("/admin/order_status", methods=["POST"])
 def order_status():
