@@ -40,7 +40,8 @@ def read_json(fn, default):
             with urllib.request.urlopen(req, timeout=6) as res:
                 info = json.loads(res.read().decode("utf-8"))
                 content = base64.b64decode(info["content"]).decode("utf-8")
-                with open(fn, "w", encoding="utf-8") as f: f.write(content)
+                with open(fn, "w", encoding="utf-8") as f:
+                    f.write(content)
                 _CACHE[fn] = json.loads(content)
                 return _CACHE[fn]
         except Exception:
@@ -48,7 +49,8 @@ def read_json(fn, default):
     return default
 
 def _do_push(fn, raw):
-    if not GH_TOKEN: return
+    if not GH_TOKEN:
+        return
     url = gh_url(fn)
     sha = None
     try:
@@ -58,7 +60,8 @@ def _do_push(fn, raw):
     except Exception:
         pass
     payload = {"message": "sync " + fn, "content": base64.b64encode(raw.encode("utf-8")).decode("utf-8")}
-    if sha: payload["sha"] = sha
+    if sha:
+        payload["sha"] = sha
     req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="PUT", headers={"Authorization": "token " + GH_TOKEN, "Content-Type": "application/json"})
     try:
         urllib.request.urlopen(req, timeout=6)
@@ -72,7 +75,8 @@ def _bg_push(fn, raw):
 def write_json(fn, data):
     _CACHE[fn] = data
     raw = json.dumps(data, ensure_ascii=False, indent=2)
-    with open(fn, "w", encoding="utf-8") as f: f.write(raw)
+    with open(fn, "w", encoding="utf-8") as f:
+        f.write(raw)
     threading.Thread(target=_bg_push, args=(fn, raw), daemon=True).start()
 
 def get_panels():
@@ -115,7 +119,8 @@ def home():
 
 @app.route("/auth", methods=["GET", "POST"])
 def auth():
-    if request.method == "GET": return redirect(url_for("home"))
+    if request.method == "GET":
+        return redirect(url_for("home"))
     action = request.form.get("action")
     phone = request.form.get("phone", "").strip()
     password = request.form.get("password", "").strip()
@@ -158,7 +163,8 @@ def logout():
 @app.route("/deposit", methods=["POST"])
 def deposit():
     phone = session.get("user_phone")
-    if not phone: return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
+    if not phone:
+        return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
     deps = read_json("deposits.json", [])
     deps.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "amount": int(request.form.get("amount", 0)), "trxid": request.form.get("trxid", "").strip(), "status": "PENDING"})
     write_json("deposits.json", deps)
@@ -167,7 +173,8 @@ def deposit():
 @app.route("/order", methods=["POST"])
 def order():
     phone = session.get("user_phone")
-    if not phone: return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
+    if not phone:
+        return redirect(url_for("home", err="❌ আগে লগইন করুন!"))
     users = read_json("users.json", {})
     user = users.get(phone)
     price = int(request.form.get("price", 0))
@@ -177,58 +184,136 @@ def order():
     user["spent"] = user.get("spent", 0) + price
     write_json("users.json", users)
     orders = read_json("orders.json", [])
+    orders.append({"serial": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": "WALLET_PAID", "status": "PENDING"})
+    write_json("orders.json", orders)
+    return redirect(url_for("home", msg="✅ ওয়ালেট থেকে পেমেন্ট সফল! My Key দেখুন।"))
+
+@app.route("/admin", methods=["GET", "POST"])
+def admin():
+    err = None
+    if request.method == "POST":
+        if request.form.get("password") == ADMIN_PASS:
+            session["is_admin"] = True
+            return redirect(url_for("admin"))
+        err = "Wrong Password!"
+    if session.get("is_admin"):
+        deps = read_json("deposits.json", [])
+        pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
+        return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], pending_deps=pending_deps, panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+    return render_template("admin.html", logged_in=False, error=err)
+
+@app.route("/admin/funds", methods=["GET", "POST"])
+def admin_funds():
+    err = None
+    if request.method == "POST" and "password" in request.form:
+        if request.form.get("password") == ADMIN_PASS:
+            session["is_admin"] = True
+            return redirect(url_for("admin_funds"))
+        err = "Wrong Password!"
+    if not session.get("is_admin"):
+        return render_template("admin_funds.html", logged_in=False, error=err)
+    return render_template("admin_funds.html", logged_in=True, deposits=read_json("deposits.json", [])[::-1], pw=ADMIN_PASS)
+
+@app.route("/admin/deposit_action", methods=["POST"])
+def deposit_action():
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    did, act = request.form.get("did"), request.form.get("act")
+    deps, users = read_json("deposits.json", []), read_json("users.json", {})
+    for d in deps:
+        if str(d.get("id")) == str(did) and d.get("status") == "PENDING":
+            if act == "APPROVE":
+                d["status"] = "APPROVED"
+                tp = norm_phone(d.get("phone", ""))
+                mk = d.get("phone") if d.get("phone") in users else next((k for k in users if norm_phone(k) == tp), None)
+                if mk:
+                    amt = int(d.get("amount", 0))
+                    users[mk]["balance"] = int(users[mk].get("balance", 0)) + amt
+                    users[mk]["deposited"] = int(users[mk].get("deposited", 0)) + amt
+            else:
+                d["status"] = "REJECTED"
+    write_json("deposits.json", deps)
+    write_json("users.json", users)
+    return redirect(url_for("admin_funds"))
+
+@app.route("/admin/user_action", methods=["POST"])
+def user_action():
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    phone, act = request.form.get("phone"), request.form.get("act")
+    users = read_json("users.json", {})
+    if phone in users:
+        if act == "ban":
+            users[phone]["banned"] = True
+        elif act == "unban":
+            users[phone]["banned"] = False
+        elif act == "save_bal":
+            users[phone]["balance"] = int(request.form.get("balance", 0))
+        write_json("users.json", users)
+    return redirect(url_for("admin"))
+
 @app.route("/admin/order_status", methods=["POST"])
 def order_status():
-if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
-orders = read_json("orders.json", [])
-if request.form.get("status") == "DELETE":
-orders = [o for o in orders if o["serial"] != request.form.get("serial")]
-else:
-kv = request.form.get("delivery_key", "").strip()
-for o in orders:
-if o["serial"] == request.form.get("serial"):
-o["status"] = request.form.get("status")
-if kv: o["key"] = kv
-write_json("orders.json", orders)
-return redirect(url_for("admin"))
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    orders = read_json("orders.json", [])
+    if request.form.get("status") == "DELETE":
+        orders = [o for o in orders if o["serial"] != request.form.get("serial")]
+    else:
+        kv = request.form.get("delivery_key", "").strip()
+        for o in orders:
+            if o["serial"] == request.form.get("serial"):
+                o["status"] = request.form.get("status")
+                if kv:
+                    o["key"] = kv
+    write_json("orders.json", orders)
+    return redirect(url_for("admin"))
+
 @app.route("/admin/move_panel", methods=["POST"])
 def move_panel():
-if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
-panels = get_panels()
-pid = request.form.get("pid")
-idx = next((i for i, p in enumerate(panels) if p["id"] == pid), -1)
-if idx != -1:
-pos = max(0, min(int(request.form.get("pos", idx + 1)) - 1, len(panels) - 1))
-panels.insert(pos, panels.pop(idx))
-write_json("panels.json", panels)
-return redirect(url_for("admin"))
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    panels = get_panels()
+    pid = request.form.get("pid")
+    idx = next((i for i, p in enumerate(panels) if p["id"] == pid), -1)
+    if idx != -1:
+        pos = max(0, min(int(request.form.get("pos", idx + 1)) - 1, len(panels) - 1))
+        panels.insert(pos, panels.pop(idx))
+        write_json("panels.json", panels)
+    return redirect(url_for("admin"))
+
 @app.route("/admin/add_panel", methods=["POST"])
 def add_panel():
-if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
-panels = get_panels()
-title = request.form.get("title", "").strip()
-pkgs = parse_pkgs(request.form.get("pkgs_text", ""), 50)
-img = request.form.get("img", "").strip() or f"placehold.co{title.replace(' ', '+')}"
-panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": pkgs[0]["p"], "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে Key বসান।", "apk": True, "pkgs": pkgs})
-write_json("panels.json", panels)
-return redirect(url_for("admin"))
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    panels = get_panels()
+    title = request.form.get("title", "").strip()
+    pkgs = parse_pkgs(request.form.get("pkgs_text", ""), 50)
+    img = request.form.get("img", "").strip() or "https://placehold.co" + title.replace(" ", "+")
+    panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": pkgs[0]["p"], "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে Key বসান।", "apk": True, "pkgs": pkgs})
+    write_json("panels.json", panels)
+    return redirect(url_for("admin"))
+
 @app.route("/admin/edit_panel", methods=["POST"])
 def edit_panel():
-if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
-panels = get_panels()
-pid = request.form.get("pid")
-if request.form.get("action") == "delete":
-panels = [p for p in panels if p["id"] != pid]
-else:
-for p in panels:
-if p["id"] == pid:
-up_pkgs = parse_pkgs(request.form.get("pkgs_text", ""), p["price"])
-p["pkgs"] = up_pkgs
-p["price"] = up_pkgs[0]["p"]
-p["status"] = request.form.get("status")
-ni = request.form.get("img", "").strip()
-if ni: p["img"] = ni
-write_json("panels.json", panels)
-return redirect(url_for("admin"))
-if name == "main":
-app.run(host="0.0.0.0", port=80)
+    if not session.get("is_admin") and request.form.get("pw") != ADMIN_PASS:
+        return redirect(url_for("admin"))
+    panels = get_panels()
+    pid = request.form.get("pid")
+    if request.form.get("action") == "delete":
+        panels = [p for p in panels if p["id"] != pid]
+    else:
+        for p in panels:
+            if p["id"] == pid:
+                up_pkgs = parse_pkgs(request.form.get("pkgs_text", ""), p["price"])
+                p["pkgs"] = up_pkgs
+                p["price"] = up_pkgs[0]["p"]
+                p["status"] = request.form.get("status")
+                ni = request.form.get("img", "").strip()
+                if ni:
+                    p["img"] = ni
+    write_json("panels.json", panels)
+    return redirect(url_for("admin"))
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=80)
