@@ -78,7 +78,7 @@
     "price": 43,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020686",
+    "img": "https://placehold.co",
     "setup": "Titan APK ইনস্টল করে Key বসান।",
     "apk": true,
     "pkgs": [
@@ -98,8 +98,7 @@
         "n": "30 Days",
         "p": 425
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "hex",
@@ -108,7 +107,7 @@
     "price": 82,
     "disc": "-20%",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020685",
     "setup": "Hex Blade ফাইল ওপেন করুন।",
     "apk": true,
     "pkgs": [
@@ -128,7 +127,8 @@
         "n": "30 Days",
         "p": 850
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "spider",
