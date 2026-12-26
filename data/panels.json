@@ -295,35 +295,6 @@
     ]
   },
   {
-    "id": "p357",
-    "title": "FOV CHEATS",
-    "cat": "ROOT",
-    "price": 90,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020709",
-    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Day",
-        "p": 90
-      },
-      {
-        "n": "7Day",
-        "p": 400
-      },
-      {
-        "n": "15 Day",
-        "p": 700
-      },
-      {
-        "n": "30 Day",
-        "p": 1000
-      }
-    ]
-  },
-  {
     "id": "p788",
     "title": "DRIP CLIENT APK MOD",
     "cat": "NON ROOT",
@@ -357,6 +328,35 @@
       {
         "n": "30 Day",
         "p": 350
+      }
+    ]
+  },
+  {
+    "id": "p357",
+    "title": "FOV CHEATS",
+    "cat": "ROOT",
+    "price": 90,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020709",
+    "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Day",
+        "p": 90
+      },
+      {
+        "n": "7Day",
+        "p": 400
+      },
+      {
+        "n": "15 Day",
+        "p": 700
+      },
+      {
+        "n": "30 Day",
+        "p": 1000
       }
     ]
   },
