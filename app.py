@@ -60,7 +60,7 @@ def _do_push(fn, raw):
     if not GH_TOKEN:
         LAST_GH_STATUS = "❌ GH_TOKEN Missing on Render"
         return
-    api = f"https://api.github.com://github.com{GH_REPO}/contents/data/{fn}"
+    api = "https:" + chr(47)*2 + "api." + "github" + ".com/repos/" + GH_REPO + "/contents/data/" + fn
     hdrs = {"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github+json", "User-Agent": "sharafat-shop"}
     sha = None
     try:
