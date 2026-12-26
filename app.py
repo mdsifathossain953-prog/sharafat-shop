@@ -246,7 +246,7 @@ def admin():
     if session.get("is_admin"):
         deps = read_json("deposits.json", [])
         pending_deps = sum(1 for d in deps if d.get("status") == "PENDING")
-        return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], pending_deps=pending_deps, panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
+        return render_template("admin.html", logged_in=True, orders=[o for o in read_json("orders.json", []) if not o.get("admin_hidden")][::-1], pending_deps=pending_deps, panels=get_panels(), site_logo=get_site_logo(), users=read_json("users.json", {}), pw=ADMIN_PASS)
     return render_template("admin.html", logged_in=False, site_logo=get_site_logo(), error=err)
 
 @app.route("/admin/funds", methods=["GET", "POST"])
@@ -314,7 +314,9 @@ def order_status():
         return redirect(url_for("admin"))
     orders = read_json("orders.json", [])
     if request.form.get("status") == "DELETE":
-        orders = [o for o in orders if o["serial"] != request.form.get("serial")]
+        for o in orders:
+            if o["serial"] == request.form.get("serial"):
+                o["admin_hidden"] = True
     else:
         kv = request.form.get("delivery_key", "").strip()
         for o in orders:
