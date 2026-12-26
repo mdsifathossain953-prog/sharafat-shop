@@ -256,15 +256,16 @@ def move_panel():
         return redirect(url_for("admin"))
     panels = get_panels()
     pid = request.form.get("pid")
-    direction = request.form.get("dir")
     idx = next((i for i, p in enumerate(panels) if p["id"] == pid), -1)
     if idx != -1:
-        if direction == "up" and idx > 0:
-            panels[idx], panels[idx - 1] = panels[idx - 1], panels[idx]
+        try:
+            pos = int(request.form.get("pos", idx + 1)) - 1
+            pos = max(0, min(pos, len(panels) - 1))
+            item = panels.pop(idx)
+            panels.insert(pos, item)
             write_json("panels.json", panels)
-        elif direction == "down" and idx < len(panels) - 1:
-            panels[idx], panels[idx + 1] = panels[idx + 1], panels[idx]
-            write_json("panels.json", panels)
+        except Exception:
+            pass
     return redirect(url_for("admin"))
 
 @app.route("/admin/edit_panel", methods=["POST"])
