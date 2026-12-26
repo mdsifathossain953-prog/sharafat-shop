@@ -71,6 +71,6 @@
     "method": "bKash",
     "amount": 1000,
     "trxid": "Ff",
-    "status": "PENDING"
+    "status": "APPROVED"
   }
 ]
