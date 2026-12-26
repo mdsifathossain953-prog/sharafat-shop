@@ -167,14 +167,30 @@ def order_status():
     write_json("orders.json", orders)
     return render_template("admin.html", logged_in=True, orders=orders[::-1], deposits=read_json("deposits.json", [])[::-1], panels=get_panels(), users=read_json("users.json", {}), pw=ADMIN_PASS)
 
+def parse_pkgs(raw_text, fallback_price):
+    pkgs = []
+    for line in raw_text.strip().splitlines():
+        if ":" in line:
+            parts = line.split(":", 1)
+            name = parts[0].strip()
+            try:
+                val = int("".join(c for c in parts[1] if c.isdigit()))
+                if name and val > 0:
+                    pkgs.append({"n": name, "p": val})
+            except Exception:
+                pass
+    return pkgs if pkgs else [{"n": "1 Day", "p": fallback_price}]
+
 @app.route("/admin/add_panel", methods=["POST"])
 def add_panel():
     if request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
     panels = get_panels()
-    title = request.form.get("title")
-    p1 = int(request.form.get("p1", 50))
-    img = request.form.get("img").strip() or f"https://placehold.co{title.replace(' ', '+')}"
-    panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": p1, "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।", "apk": True, "pkgs": [{"n": "1 Day", "p": p1}, {"n": "7 Days", "p": int(request.form.get("p7", 200))}, {"n": "30 Days", "p": int(request.form.get("p30", 500))}]})
+    title = request.form.get("title").strip()
+    raw_pkgs = request.form.get("pkgs_text", "")
+    pkgs = parse_pkgs(raw_pkgs, 50)
+    first_p = pkgs[0]["p"]
+    img = request.form.get("img", "").strip() or f"https://placehold.co{title.replace(' ', '+')}"
+    panels.append({"id": "p" + str(random.randint(100, 999)), "title": title, "cat": request.form.get("cat"), "price": first_p, "disc": "", "status": "BUY", "img": img, "setup": "অ্যাপ ইনস্টল করে আপনার Key বসান।", "apk": True, "pkgs": pkgs})
     write_json("panels.json", panels)
     return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
 
@@ -187,13 +203,16 @@ def edit_panel():
     if request.form.get("action") == "delete":
         panels = [p for p in panels if p["id"] != pid]
     else:
-        new_p = int(request.form.get("price", 50))
+        raw_pkgs = request.form.get("pkgs_text", "")
         for p in panels:
             if p["id"] == pid:
-                p["price"] = new_p
+                updated_pkgs = parse_pkgs(raw_pkgs, p["price"])
+                p["pkgs"] = updated_pkgs
+                p["price"] = updated_pkgs[0]["p"]
                 p["status"] = request.form.get("status")
-                if p["pkgs"]:
-                    p["pkgs"][0]["p"] = new_p
+                new_img = request.form.get("img", "").strip()
+                if new_img:
+                    p["img"] = new_img
     write_json("panels.json", panels)
     return render_template("admin.html", logged_in=True, orders=read_json("orders.json", [])[::-1], deposits=read_json("deposits.json", [])[::-1], panels=panels, users=read_json("users.json", {}), pw=ADMIN_PASS)
 
