@@ -40,7 +40,8 @@ def save_orders(orders):
 @app.route("/")
 def home():
     panels = load_panels()
-    return render_template("index.html", success=False, orders=load_orders()[::-1], panels=panels, panels_json=json.dumps(panels))
+    succ = request.args.get("ordered") == "1"
+    return render_template("index.html", success=succ, orders=load_orders()[::-1], panels=panels, panels_json=json.dumps(panels))
 
 @app.route("/order", methods=["POST"])
 def order():
@@ -55,8 +56,7 @@ def order():
         "status": "PENDING"
     })
     save_orders(orders)
-    panels = load_panels()
-    return render_template("index.html", success=True, orders=orders[::-1], panels=panels, panels_json=json.dumps(panels))
+    return redirect(url_for("home", ordered="1"))
 
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
@@ -71,9 +71,12 @@ def admin():
 def order_status():
     if request.form.get("pw") != ADMIN_PASS: return redirect(url_for("admin"))
     orders = load_orders()
-    for o in orders:
-        if o["serial"] == request.form.get("serial"):
-            o["status"] = request.form.get("status")
+    if request.form.get("status") == "DELETE":
+        orders = [o for o in orders if o["serial"] != request.form.get("serial")]
+    else:
+        for o in orders:
+            if o["serial"] == request.form.get("serial"):
+                o["status"] = request.form.get("status")
     save_orders(orders)
     return render_template("admin.html", logged_in=True, orders=orders[::-1], panels=load_panels(), pw=ADMIN_PASS)
 
