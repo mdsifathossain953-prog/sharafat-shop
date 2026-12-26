@@ -80,6 +80,6 @@
     "method": "bKash",
     "amount": 1000,
     "trxid": "Test",
-    "status": "PENDING"
+    "status": "APPROVED"
   }
 ]
