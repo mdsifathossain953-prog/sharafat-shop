@@ -6,7 +6,7 @@
     "price": 60,
     "disc": "-10%",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020691",
     "setup": "Root এবং Non-Root উভয় ফোনে চলবে।",
     "apk": true,
     "pkgs": [
@@ -26,49 +26,8 @@
         "n": "30 Days",
         "p": 700
       }
-    ]
-  },
-  {
-    "id": "p405",
-    "title": "DRIP CLIENT APK MOD",
-    "cat": "NON ROOT",
-    "price": 12,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020711",
-    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
-    "dl_link": "",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "3 Hour",
-        "p": 12
-      },
-      {
-        "n": "6 Hour",
-        "p": 25
-      },
-      {
-        "n": "1 Day",
-        "p": 50
-      },
-      {
-        "n": "3 Day",
-        "p": 85
-      },
-      {
-        "n": "7 Day",
-        "p": 150
-      },
-      {
-        "n": "15 Day",
-        "p": 290
-      },
-      {
-        "n": "30 Day",
-        "p": 520
-      }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "br",
