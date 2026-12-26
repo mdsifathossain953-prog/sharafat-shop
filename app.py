@@ -166,6 +166,10 @@ import traceback
 def handle_any_error(e):
     return traceback.format_exc(), 500, {"Content-Type": "text/plain; charset=utf-8"}
 
+@app.route("/ping")
+def ping():
+    return "OK", 200
+
 @app.route("/")
 def home():
     ref = request.args.get("ref", "").strip()
