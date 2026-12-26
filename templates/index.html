@@ -468,7 +468,7 @@ window.switchFundSub = function(s){
 };
 window.setQuickAmt = function(v){
   var i = document.getElementById("depAmt");
-  if(i){ var cur = parseInt(i.value) || 0; i.value = cur + v; }
+  if(i){ i.value = v; }
 };
 window.setPayMethod = function(m, num, color){
   ["bKash","Nagad","Rocket"].forEach(function(x){
