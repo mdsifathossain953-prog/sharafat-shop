@@ -372,5 +372,27 @@
       }
     ],
     "can_reset": "NO"
+  },
+  {
+    "id": "p198",
+    "title": "AURA MODS",
+    "cat": "ROOT",
+    "price": 25,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020791",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "https://t.me/c/2720359816/30",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Days",
+        "p": 25
+      },
+      {
+        "n": "7 Days",
+        "p": 125
+      }
+    ]
   }
 ]
