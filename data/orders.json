@@ -53,7 +53,8 @@
     "user": "SIFAT (01620350931)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Dhn-pin-chalaw"
+    "key": "Dhn-pin-chalaw",
+    "admin_hidden": true
   },
   {
     "serial": "32858",
