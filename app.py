@@ -31,8 +31,6 @@ def gh_url(fn):
     return "https:" + s + s + host + s + "repos" + s + GH_REPO + s + "contents" + s + "data" + s + fn
 
 def read_json(fn, default):
-    if fn in _CACHE:
-        return _CACHE[fn]
     dp = os.path.join("data", fn)
     if os.path.exists(dp) and not os.path.exists(fn):
         with open(dp, "r", encoding="utf-8") as f:
@@ -77,8 +75,11 @@ def _do_push(fn, raw):
         req2 = urllib.request.Request(api, data=json.dumps(body).encode("utf-8"), headers={**hdrs, "Content-Type": "application/json"}, method="PUT")
         with urllib.request.urlopen(req2, timeout=8) as r2:
             LAST_GH_STATUS = "✅ Cloud Saved"
+    except urllib.error.HTTPError as e:
+        err_b = e.read().decode("utf-8", errors="ignore")[:120]
+        LAST_GH_STATUS = f"❌ HTTP {e.code}: {err_b}"
     except Exception as e:
-        LAST_GH_STATUS = f"❌ Sync Error: {e}"
+        LAST_GH_STATUS = f"❌ Sync Error: {e}" 
 
 def _bg_push(fn, raw):
     with _GH_LOCK:
