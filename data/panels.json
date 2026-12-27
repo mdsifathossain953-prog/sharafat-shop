@@ -24,7 +24,7 @@
     "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020680",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706",
     "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
@@ -54,7 +54,7 @@
     "price": 500,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020683",
+    "img": "https://placehold.co",
     "setup": "Root পারমিশন আবশ্যক।",
     "apk": true,
     "pkgs": [
@@ -70,8 +70,7 @@
         "n": "30 Days",
         "p": 1400
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "titan",
@@ -80,7 +79,7 @@
     "price": 43,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020686",
+    "img": "https://placehold.co",
     "setup": "Titan APK ইনস্টল করে Key বসান।",
     "apk": true,
     "pkgs": [
@@ -100,8 +99,7 @@
         "n": "30 Days",
         "p": 425
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "hex",
@@ -110,7 +108,7 @@
     "price": 82,
     "disc": "-20%",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020685",
+    "img": "https://placehold.co",
     "setup": "Hex Blade ফাইল ওপেন করুন।",
     "apk": true,
     "pkgs": [
@@ -130,8 +128,7 @@
         "n": "30 Days",
         "p": 850
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "spider",
@@ -140,7 +137,7 @@
     "price": 51,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020687",
+    "img": "https://placehold.co",
     "setup": "Spider APK ডাউনলোড করে লগইন করুন।",
     "apk": true,
     "pkgs": [
@@ -150,18 +147,19 @@
       },
       {
         "n": "7 DAYS",
-        "p": 250
+        "p": 250,
+        "out": true
       },
       {
         "n": "15 DAYS",
-        "p": 380
+        "p": 380,
+        "out": true
       },
       {
         "n": "30 DAYS",
         "p": 440
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "hiji",
@@ -170,7 +168,7 @@
     "price": 85,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020688",
+    "img": "https://placehold.co",
     "setup": "Kernel Root পারমিশন দিন।",
     "apk": true,
     "pkgs": [
@@ -182,8 +180,7 @@
         "n": "7 Days",
         "p": 510
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "glory",
@@ -192,7 +189,7 @@
     "price": 140,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020690",
+    "img": "https://placehold.co",
     "setup": "কেনার পর কুপন কোড রিডিম করুন।",
     "apk": false,
     "pkgs": [
@@ -208,8 +205,7 @@
         "n": "3 REDEEM CODE",
         "p": 420
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "p855",
@@ -218,9 +214,9 @@
     "price": 50,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
+    "img": "https://placehold.coBR+MOD+PC",
     "setup": "অ্যাপ ইনস্টল করে Key বসান।",
-    "dl_link": "",
+    "dl_link": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020707",
     "apk": true,
     "pkgs": [
       {
