@@ -31,7 +31,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Rr"
+    "key": "Rr",
+    "admin_hidden": true
   },
   {
     "serial": "90100",
