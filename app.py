@@ -1,5 +1,8 @@
 import os, json, random, base64, urllib.request, threading
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+def bd_now():
+    return datetime.now(timezone(timedelta(hours=6)))
 from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
@@ -251,7 +254,7 @@ def deposit():
     if int(request.form.get("amount", 0)) < 10:
         return redirect(url_for("home", err="❌ সর্বনিম্ন Add Fund ১০ টাকা (10৳)!"))
     deps = read_json("deposits.json", [])
-    deps.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "method": request.form.get("method", "bKash").strip(), "amount": int(request.form.get("amount", 0)), "trxid": request.form.get("trxid", "").strip(), "status": "PENDING"})
+    deps.append({"id": str(random.randint(10000, 99999)), "time": bd_now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "method": request.form.get("method", "bKash").strip(), "amount": int(request.form.get("amount", 0)), "trxid": request.form.get("trxid", "").strip(), "status": "PENDING"})
     write_json("deposits.json", deps)
     return redirect(url_for("home", msg="✅ Add Fund রিকোয়েস্ট জমা হয়েছে!"))
 
@@ -270,7 +273,7 @@ def order():
         trxid = request.form.get("trxid", "").strip()
         if not trxid:
             return redirect(url_for("home", err="❌ Transaction ID (TrxID) লিখুন!"))
-        orders.append({"serial": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": f"{method}: {trxid}", "status": "PENDING"})
+        orders.append({"serial": str(random.randint(10000, 99999)), "time": bd_now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": f"{method}: {trxid}", "status": "PENDING"})
         write_json("orders.json", orders)
         return redirect(url_for("home", msg="✅ সরাসরি পেমেন্ট অর্ডার জমা হয়েছে! অ্যাডমিন চেক করে Key পাঠিয়ে দেবেন।"))
     if user["balance"] < price:
@@ -278,7 +281,7 @@ def order():
     user["balance"] -= price
     user["spent"] = user.get("spent", 0) + price
     write_json("users.json", users)
-    orders.append({"serial": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": "WALLET_PAID", "status": "PENDING"})
+    orders.append({"serial": str(random.randint(10000, 99999)), "time": bd_now().strftime("%d-%m-%Y %I:%M %p"), "product": request.form.get("product"), "price": price, "phone": phone, "user": f"{user['name']} ({phone})", "trxid": "WALLET_PAID", "status": "PENDING"})
     write_json("orders.json", orders)
     return redirect(url_for("home", msg="✅ ওয়ালেট থেকে পেমেন্ট সফল! My Key দেখুন।"))
 
@@ -294,7 +297,7 @@ def request_reset():
     if not key_val:
         return redirect(url_for("home", err="❌ আপনার Key-টি লিখুন!"))
     resets = read_json("resets.json", [])
-    resets.append({"id": str(random.randint(10000, 99999)), "time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "user": f"{user.get('name', 'User')} ({phone})", "panel": panel, "key": key_val, "status": "PENDING"})
+    resets.append({"id": str(random.randint(10000, 99999)), "time": bd_now().strftime("%d-%m-%Y %I:%M %p"), "phone": phone, "user": f"{user.get('name', 'User')} ({phone})", "panel": panel, "key": key_val, "status": "PENDING"})
     write_json("resets.json", resets)
     return redirect(url_for("home", msg="✅ Key Reset রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন রিসেট করে অ্যাপ্রুভ করবেন।"))
 
@@ -344,7 +347,7 @@ def spin_wheel():
     user["balance"] = int(user.get("balance", 0)) + won
     write_json("users.json", users)
     winners = read_json("spin_winners.json", [])
-    winners.append({"name": user.get("name", "Player"), "won": won, "time": datetime.now().strftime("%I:%M %p")})
+    winners.append({"name": user.get("name", "Player"), "won": won, "time": bd_now().strftime("%I:%M %p")})
     winners = winners[-15:]
     write_json("spin_winners.json", winners)
     return {"ok": True, "won": won, "idx": idx, "spins": user["spins"], "balance": user["balance"], "winners": winners[::-1]}
@@ -409,7 +412,7 @@ def deposit_action():
                             bonus = max(1, int(round(amt * 0.05)))
                             users[rk]["balance"] = int(users[rk].get("balance", 0)) + bonus
                             hist = users[rk].setdefault("ref_history", [])
-                            hist.append({"time": datetime.now().strftime("%d-%m-%Y %I:%M %p"), "from": users[mk].get("name", mk), "bonus": bonus})
+                            hist.append({"time": bd_now().strftime("%d-%m-%Y %I:%M %p"), "from": users[mk].get("name", mk), "bonus": bonus})
             else:
                 d["status"] = "REJECTED"
     write_json("deposits.json", deps)
