@@ -163,6 +163,7 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "😡ft"
+    "key": "😡ft",
+    "admin_hidden": true
   }
 ]
