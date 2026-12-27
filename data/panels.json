@@ -345,5 +345,31 @@
     ],
     "dl_link": "https://t.me/c/2720359816/30",
     "can_reset": "NO"
+  },
+  {
+    "id": "p795",
+    "title": "MIGUL KING IOS",
+    "cat": "IOS",
+    "price": 300,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020695",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "https://t.me/c/2720359816/30",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Days",
+        "p": 300
+      },
+      {
+        "n": "10 Days",
+        "p": 1000
+      },
+      {
+        "n": "30 Days",
+        "p": 2000
+      }
+    ]
   }
 ]
