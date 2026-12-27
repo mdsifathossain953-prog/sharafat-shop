@@ -86,7 +86,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "BR-63442S5R"
+    "key": "BR-63442S5R",
+    "admin_hidden": true
   },
   {
     "serial": "43517",
