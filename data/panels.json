@@ -278,5 +278,35 @@
         "p": 350
       }
     ]
+  },
+  {
+    "id": "p179",
+    "title": "ANGRY MOD",
+    "cat": "ROOT",
+    "price": 70,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020684",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Day",
+        "p": 70
+      },
+      {
+        "n": "7 Days",
+        "p": 300
+      },
+      {
+        "n": "15 Days",
+        "p": 500
+      },
+      {
+        "n": "30 Days",
+        "p": 800
+      }
+    ]
   }
 ]
