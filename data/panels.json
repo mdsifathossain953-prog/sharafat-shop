@@ -236,5 +236,35 @@
         "p": 350
       }
     ]
+  },
+  {
+    "id": "p820",
+    "title": "PRIME MOD-NON ROOT",
+    "cat": "NON ROOT",
+    "price": 40,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020779",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Day",
+        "p": 40
+      },
+      {
+        "n": "3 Day",
+        "p": 130
+      },
+      {
+        "n": "7 Day",
+        "p": 275
+      },
+      {
+        "n": "10 Day",
+        "p": 300
+      }
+    ]
   }
 ]
