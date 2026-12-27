@@ -97,7 +97,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Pasa"
+    "key": "Pasa",
+    "admin_hidden": true
   },
   {
     "serial": "17044",
