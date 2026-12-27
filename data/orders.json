@@ -108,7 +108,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Glory tur sawat de"
+    "key": "Glory tur sawat de",
+    "admin_hidden": true
   },
   {
     "serial": "56258",
