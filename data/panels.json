@@ -151,6 +151,40 @@
     "dl_link": "https://t.me/c/2720359816/30"
   },
   {
+    "id": "p480",
+    "title": "FOV CHEATS",
+    "cat": "ROOT",
+    "price": 80,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020709",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "https://t.me/c/2720359816/30",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Days",
+        "p": 80
+      },
+      {
+        "n": "3 Days",
+        "p": 160
+      },
+      {
+        "n": "7 Days",
+        "p": 360
+      },
+      {
+        "n": "15 Days",
+        "p": 600
+      },
+      {
+        "n": "30 Days",
+        "p": 800
+      }
+    ]
+  },
+  {
     "id": "titan",
     "title": "TITAN MOD ROOT",
     "cat": "ROOT",
@@ -424,39 +458,5 @@
       }
     ],
     "can_reset": "NO"
-  },
-  {
-    "id": "p480",
-    "title": "FOV CHEATS",
-    "cat": "ROOT",
-    "price": 80,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020709",
-    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
-    "dl_link": "https://t.me/c/2720359816/30",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Days",
-        "p": 80
-      },
-      {
-        "n": "3 Days",
-        "p": 160
-      },
-      {
-        "n": "7 Days",
-        "p": 360
-      },
-      {
-        "n": "15 Days",
-        "p": 600
-      },
-      {
-        "n": "30 Days",
-        "p": 800
-      }
-    ]
   }
 ]
