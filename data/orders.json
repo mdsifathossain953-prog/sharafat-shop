@@ -152,7 +152,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Ki re ki khobor.?"
+    "key": "Ki re ki khobor.?",
+    "admin_hidden": true
   },
   {
     "serial": "99607",
