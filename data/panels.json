@@ -192,7 +192,7 @@
     "price": 140,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020690",
     "setup": "কেনার পর কুপন কোড রিডিম করুন।",
     "apk": false,
     "pkgs": [
@@ -208,7 +208,8 @@
         "n": "3 REDEEM CODE",
         "p": 420
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "p855",
