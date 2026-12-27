@@ -42,7 +42,8 @@
     "user": "SIFAT (01620350931)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "ROCKETMOD-6JSV"
+    "key": "ROCKETMOD-6JSV",
+    "admin_hidden": true
   },
   {
     "serial": "73133",
