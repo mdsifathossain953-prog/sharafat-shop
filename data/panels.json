@@ -18,6 +18,37 @@
     "dl_link": "https://t.me/c/2720359816/30"
   },
   {
+    "id": "p596",
+    "title": "PRIME HOOK",
+    "cat": "NON ROOT",
+    "price": 40,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020779",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "https://t.me/c/2720359816/30",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Days",
+        "p": 40
+      },
+      {
+        "n": "3 Days",
+        "p": 125
+      },
+      {
+        "n": "7 Days",
+        "p": 270
+      },
+      {
+        "n": "10 Days",
+        "p": 270
+      }
+    ],
+    "can_reset": "NO"
+  },
+  {
     "id": "br",
     "title": "BR MODS - ROOT",
     "cat": "ROOT",
@@ -267,37 +298,6 @@
       }
     ],
     "dl_link": "https://t.me/c/2720359816/30",
-    "can_reset": "NO"
-  },
-  {
-    "id": "p596",
-    "title": "PRIME HOOK",
-    "cat": "NON ROOT",
-    "price": 40,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020779",
-    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
-    "dl_link": "https://t.me/c/2720359816/30",
-    "apk": true,
-    "pkgs": [
-      {
-        "n": "1 Days",
-        "p": 40
-      },
-      {
-        "n": "3 Days",
-        "p": 125
-      },
-      {
-        "n": "7 Days",
-        "p": 270
-      },
-      {
-        "n": "10 Days",
-        "p": 270
-      }
-    ],
     "can_reset": "NO"
   }
 ]
