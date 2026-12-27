@@ -186,32 +186,6 @@
     "dl_link": ""
   },
   {
-    "id": "glory",
-    "title": "FF GLORY PRO",
-    "cat": "GLORY",
-    "price": 140,
-    "disc": "",
-    "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020690",
-    "setup": "কেনার পর কুপন কোড রিডিম করুন।",
-    "apk": false,
-    "pkgs": [
-      {
-        "n": "1 REDEEM CODE",
-        "p": 140
-      },
-      {
-        "n": "2 REDEEM CODE",
-        "p": 280
-      },
-      {
-        "n": "3 REDEEM CODE",
-        "p": 420
-      }
-    ],
-    "dl_link": ""
-  },
-  {
     "id": "p855",
     "title": "BR MOD PC",
     "cat": "PC",
@@ -237,5 +211,31 @@
       }
     ],
     "can_reset": "YES"
+  },
+  {
+    "id": "glory",
+    "title": "FF GLORY PRO",
+    "cat": "GLORY",
+    "price": 140,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020690",
+    "setup": "কেনার পর কুপন কোড রিডিম করুন।",
+    "apk": false,
+    "pkgs": [
+      {
+        "n": "1 REDEEM CODE",
+        "p": 140
+      },
+      {
+        "n": "2 REDEEM CODE",
+        "p": 280
+      },
+      {
+        "n": "3 REDEEM CODE",
+        "p": 420
+      }
+    ],
+    "dl_link": ""
   }
 ]
