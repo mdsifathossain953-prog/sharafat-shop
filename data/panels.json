@@ -238,5 +238,35 @@
     ],
     "dl_link": "https://t.me/c/2720359816/30",
     "can_reset": "NO"
+  },
+  {
+    "id": "p714",
+    "title": "DELTA MODZ",
+    "cat": "ROOT",
+    "price": 50,
+    "disc": "",
+    "status": "BUY",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020710",
+    "setup": "অ্যাপ ইনস্টল করে Key বসান।",
+    "dl_link": "https://t.me/c/2720359816/30",
+    "apk": true,
+    "pkgs": [
+      {
+        "n": "1 Days",
+        "p": 50
+      },
+      {
+        "n": "7 Days",
+        "p": 205
+      },
+      {
+        "n": "15 Days",
+        "p": 355
+      },
+      {
+        "n": "30 Days",
+        "p": 510
+      }
+    ]
   }
 ]
