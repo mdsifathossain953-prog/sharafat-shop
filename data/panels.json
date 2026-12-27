@@ -24,7 +24,7 @@
     "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706",
+    "img": "https://placehold.co",
     "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
@@ -45,7 +45,7 @@
         "p": 350
       }
     ],
-    "dl_link": ""
+    "dl_link": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706"
   },
   {
     "id": "dolphin",
