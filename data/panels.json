@@ -24,7 +24,7 @@
     "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706",
     "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
@@ -44,7 +44,8 @@
         "n": "30 Days",
         "p": 350
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "dolphin",
@@ -107,7 +108,7 @@
     "price": 82,
     "disc": "-20%",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020685",
+    "img": "https://placehold.co",
     "setup": "Hex Blade ফাইল ওপেন করুন।",
     "apk": true,
     "pkgs": [
@@ -127,8 +128,7 @@
         "n": "30 Days",
         "p": 850
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "spider",
