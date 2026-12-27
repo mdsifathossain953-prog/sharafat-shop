@@ -130,7 +130,7 @@
     "cat": "ROOT",
     "price": 500,
     "disc": "",
-    "status": "BUY",
+    "status": "MAINT",
     "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020683",
     "setup": "Root পারমিশন আবশ্যক।",
     "apk": true,
