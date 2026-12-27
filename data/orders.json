@@ -75,7 +75,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Zytron-634522V4"
+    "key": "Zytron-634522V4",
+    "admin_hidden": true
   },
   {
     "serial": "69006",
