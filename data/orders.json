@@ -188,6 +188,7 @@
     "user": "Walid (01304356810)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Trial-Walid✅"
+    "key": "Trial-Walid✅",
+    "admin_hidden": true
   }
 ]
