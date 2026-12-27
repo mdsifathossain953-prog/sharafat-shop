@@ -502,6 +502,7 @@ def edit_panel():
                 ns = request.form.get("setup", "").strip()
                 if ns:
                     p["setup"] = ns
+        p["can_reset"] = request.form.get("can_reset", "YES")
     write_json("panels.json", panels)
     return redirect(url_for("admin"))
 
