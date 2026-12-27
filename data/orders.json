@@ -142,7 +142,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "Hiji Didi ❎ Hiji Dada✅"
+    "key": "Hiji Didi ❎ Hiji Dada✅",
+    "admin_hidden": true
   },
   {
     "serial": "84707",
