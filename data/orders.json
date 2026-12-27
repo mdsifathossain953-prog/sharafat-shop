@@ -130,7 +130,8 @@
     "user": "Sharafat (01710084547)",
     "trxid": "WALLET_PAID",
     "status": "SUCCESS",
-    "key": "DHON-PIN-SAWAR-PANEL"
+    "key": "DHON-PIN-SAWAR-PANEL",
+    "admin_hidden": true
   },
   {
     "serial": "22402",
