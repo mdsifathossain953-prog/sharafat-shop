@@ -13,18 +13,6 @@
       {
         "n": "1 Day",
         "p": 50
-      },
-      {
-        "n": "7 Day",
-        "p": 250
-      },
-      {
-        "n": "15 Day",
-        "p": 450
-      },
-      {
-        "n": "30 Day",
-        "p": 700
       }
     ],
     "dl_link": ""
@@ -36,7 +24,7 @@
     "price": 34,
     "disc": "",
     "status": "BUY",
-    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020706",
+    "img": "https://placehold.co",
     "setup": "Magisk Root দিয়ে ইনস্টল করুন।",
     "apk": true,
     "pkgs": [
@@ -56,8 +44,7 @@
         "n": "30 Days",
         "p": 350
       }
-    ],
-    "dl_link": ""
+    ]
   },
   {
     "id": "dolphin",
@@ -201,7 +188,7 @@
     "price": 140,
     "disc": "",
     "status": "BUY",
-    "img": "https://placehold.co",
+    "img": "https://res.cloudinary.com/t8qexpm1/image/upload/f_auto,q_auto/1000020690",
     "setup": "কেনার পর কুপন কোড রিডিম করুন।",
     "apk": false,
     "pkgs": [
@@ -217,7 +204,8 @@
         "n": "3 REDEEM CODE",
         "p": 420
       }
-    ]
+    ],
+    "dl_link": ""
   },
   {
     "id": "p855",
